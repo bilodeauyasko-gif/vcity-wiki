@@ -209,17 +209,17 @@
         ]
       },
       {
-        q: 'Où consulter les prix des véhicules ?',
+        q: 'Où trouver les prix et renseignements sur l’économie du serveur ?',
         options: [
-          { text: 'Directement au concessionnaire en jeu ou sur le Tebex officiel.', ok: true, exp: 'Correct ! Aucun prix n’est affiché sur le wiki.' },
-          { text: 'Dans une liste de prix sur le wiki.', ok: false, exp: 'Faux : aucun prix ni chiffre d’argent n’est publié ici.' }
+          { text: 'Aucun tarif fixe n’est affiché sur le wiki : c’est à vous de découvrir le marché et développer votre RP.', ok: true, exp: 'Exact ! Négociez et fixez vos prix directement en jeu.' },
+          { text: 'Dans une liste de prix fixe publiée sur le wiki.', ok: false, exp: 'Faux : aucun prix ni chiffre d’argent n’est publié ici.' }
         ]
       },
       {
-        q: 'Quelles touches clavier sont imposées pour jouer sur VCity ?',
+        q: 'Quelle touche ouvre le menu de gestion d’entreprise légale ?',
         options: [
-          { text: 'Aucune touche fixe : chacun configure ses propres touches dans FiveM / GTA V.', ok: true, exp: 'Exact ! Les contrôles sont entièrement personnalisables.' },
-          { text: 'Une liste obligatoire impossible à modifier.', ok: false, exp: 'Faux : aucune touche n’est imposée.' }
+          { text: 'La touche F6 (et toutes les touches restent ajustables dans les paramètres).', ok: true, exp: 'Parfait ! F6 ouvre le menu entreprise légale.' },
+          { text: 'La touche F10 (qui est réservée au menu staff).', ok: false, exp: 'Faux : F10 est le menu staff, F6 est le menu entreprise légal.' }
         ]
       },
       {
@@ -232,14 +232,14 @@
     ];
 
     const SEARCH_INDEX = [
-      { tab: 'accueil', title: 'Accueil', desc: 'Présentation de VCity, accès rapides, touches et économie.' },
+      { tab: 'accueil', title: 'Accueil', desc: 'Présentation de VCity, économie libre, touches rapides et accès.' },
       { tab: 'services', sub: 'lspd', title: 'LSPD — Ville / Sud', desc: 'Patrouilleur, Unité K9, SWAT, Unité Routière, Enquêteurs.' },
       { tab: 'services', sub: 'bcso', title: 'BCSO — Police du Nord', desc: 'Ne peut pas traverser les douanes. Uniquement Patrouilleur et Unité K9.' },
-      { tab: 'services', sub: 'ems', title: 'EMS — Secours médicaux', desc: 'Réanimations, transport et suivi de santé RP.' },
-      { tab: 'services', sub: 'gouv', title: 'Gouvernement & Justice', desc: 'Lois, tribunaux et gestion administrative.' },
-      { tab: 'legal', title: 'Légal & Métiers', desc: 'Mécano, Concessionnaire, Taxi/Transport, Commerce (sans prix affiché).' },
-      { tab: 'illegal', title: 'Illégal & Factions', desc: 'Factions, organisations, respect des douanes et fair-play.' },
-      { tab: 'reglement', title: 'Règlement In-Game', desc: 'No-RP, MetaGaming, PowerGaming, FearRP, PainRP, RDM, VDM, Combat Logging, Douanes.' },
+      { tab: 'services', sub: 'ems', title: 'EMS — Urgences & Hôpital', desc: 'Soins, réanimations, interventions sur le terrain et gestion médicale.' },
+      { tab: 'services', sub: 'gouv', title: 'Gouvernement & Justice', desc: 'Collecte des taxes des entreprises, lois, gestion des fonds publics et procès.' },
+      { tab: 'legal', title: 'Légal & Entreprises', desc: 'Chiffre d’affaires, paie des employés, taxes gouvernementales, menu F6.' },
+      { tab: 'illegal', title: 'Illégal & Paliers', desc: 'Gang, Organisation, Cartel (le plus gros palier) et Starter Packs.' },
+      { tab: 'reglement', title: 'Règlement & Touches IG', desc: 'Règles RP et touches F1, F5, F6, F7, F10, F11 (ajustables en paramètres).' },
       { tab: 'quiz', title: 'Quiz RP', desc: 'Test interactif de 6 questions sur les bases du règlement.' }
     ];
 
@@ -388,9 +388,9 @@
               ${[
                 { tab: 'services', sub: 'lspd', icon: 'fa-solid fa-shield-halved', title: 'LSPD', desc: 'Police de la Ville (Sud) et ses unités simples.' },
                 { tab: 'services', sub: 'bcso', icon: 'fa-solid fa-star', title: 'BCSO', desc: 'Police du Nord, limitée au nord des douanes.' },
-                { tab: 'services', sub: 'ems', icon: 'fa-solid fa-truck-medical', title: 'EMS', desc: 'Secours médicaux, réanimations et suivi santé RP.' },
-                { tab: 'legal', icon: 'fa-solid fa-briefcase', title: 'Légal & Métiers', desc: 'Mécano, Concessionnaire, Taxi/Transport, Commerce.' },
-                { tab: 'illegal', icon: 'fa-solid fa-mask', title: 'Illégal & Factions', desc: 'Organisations, fair-play et respect des douanes.' },
+                { tab: 'services', sub: 'ems', icon: 'fa-solid fa-truck-medical', title: 'EMS', desc: 'Urgences & Hôpital : soins, réanimations et suivi médical.' },
+                { tab: 'legal', icon: 'fa-solid fa-briefcase', title: 'Légal & Entreprises', desc: 'Chiffre d’affaires, salaires, taxes au gouvernement et menu F6.' },
+                { tab: 'illegal', icon: 'fa-solid fa-mask', title: 'Illégal & Paliers', desc: 'Gang, Organisation, Cartel et Starter Packs.' },
                 { tab: 'quiz', icon: 'fa-solid fa-graduation-cap', title: 'Quiz RP', desc: '6 questions simples pour valider vos bases.' }
               ].map(c => `
                 <button onclick="navigate('${c.tab}'${c.sub ? `, '${c.sub}'` : ''})" class="text-left vc-card vc-card-hover rounded-2xl p-5 cursor-pointer group">
@@ -410,20 +410,28 @@
                 <i class="fa-solid fa-keyboard"></i>
               </div>
               <div>
-                <h3 class="font-display font-bold text-white text-base mb-1">Touches libres en jeu</h3>
-                <p class="text-sm text-vcmuted leading-relaxed">
-                  Aucune touche clavier fixe n’est imposée sur VCity. Chacun configure librement ses propres touches dans les paramètres de <strong class="text-white">FiveM / GTA V</strong>.
+                <h3 class="font-display font-bold text-white text-base mb-2">Touches In-Game</h3>
+                <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs text-vcmuted mb-2">
+                  <div><kbd class="px-1.5 py-0.5 rounded bg-vcbg border border-vcborder text-white font-semibold">F1</kbd> Téléphone / Boutique</div>
+                  <div><kbd class="px-1.5 py-0.5 rounded bg-vcbg border border-vcborder text-white font-semibold">F5</kbd> Menu personnel</div>
+                  <div><kbd class="px-1.5 py-0.5 rounded bg-vcbg border border-vcborder text-white font-semibold">F6</kbd> Entreprise légal</div>
+                  <div><kbd class="px-1.5 py-0.5 rounded bg-vcbg border border-vcborder text-white font-semibold">F7</kbd> Tablette illégale</div>
+                  <div><kbd class="px-1.5 py-0.5 rounded bg-vcbg border border-vcborder text-white font-semibold">F10</kbd> Menu staff</div>
+                  <div><kbd class="px-1.5 py-0.5 rounded bg-vcbg border border-vcborder text-white font-semibold">F11</kbd> NoClip</div>
+                </div>
+                <p class="text-xs text-vcmuted leading-relaxed">
+                  Toutes les autres actions utilisent les touches de base. L’ensemble reste entièrement ajustable dans <strong class="text-white">Paramètres &gt; Configuration des touches</strong>.
                 </p>
               </div>
             </div>
-            <div class="vc-card rounded-2xl p-5 flex items-start gap-4">
+            <div class="vc-card rounded-2xl p-5 flex items-start gap-4 border-vcpink/30">
               <div class="w-10 h-10 rounded-xl bg-vcbright border border-vcborder flex items-center justify-center shrink-0 text-vclavender">
-                <i class="fa-solid fa-tag"></i>
+                <i class="fa-solid fa-scale-balanced"></i>
               </div>
               <div>
-                <h3 class="font-display font-bold text-white text-base mb-1">Économie &amp; Tarifs</h3>
+                <h3 class="font-display font-bold text-white text-base mb-1.5">Économie &amp; Tarifs</h3>
                 <p class="text-sm text-vcmuted leading-relaxed">
-                  Aucun prix ni chiffre d’argent n’est affiché sur le wiki. Les tarifs sont consultables directement <strong class="text-white">au concessionnaire en jeu</strong> ou sur le <strong class="text-white">Tebex officiel</strong>.
+                  Nous n’avons aucun renseignement fixe sur l’économie et les tarifs du serveur in-game. C’est à vous de découvrir le marché, de négocier, de fixer vos prix et de développer votre propre jeu RP.
                 </p>
               </div>
             </div>
@@ -488,17 +496,21 @@
         content = `
           <div class="space-y-5">
             <div>
-              <h2 class="font-display font-bold text-2xl text-white mb-1">EMS — Secours médicaux</h2>
+              <h2 class="font-display font-bold text-2xl text-white mb-1">EMS — Urgences &amp; Hôpital</h2>
               <p class="text-sm text-vcmuted">Service médical neutre qui intervient sur toute la carte (Nord et Sud).</p>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <div class="rounded-xl bg-vcbg/60 border border-vcborder p-5">
-                <div class="font-display font-bold text-white mb-1">Secours &amp; Réanimations</div>
-                <p class="text-sm text-vcmuted">Intervention rapide sur les accidents et blessures graves pour réanimer les citoyens.</p>
+                <div class="font-display font-bold text-white mb-1">Soins &amp; Réanimations</div>
+                <p class="text-sm text-vcmuted">Prise en charge des urgences vitales et réanimation rapide des citoyens blessés.</p>
               </div>
               <div class="rounded-xl bg-vcbg/60 border border-vcborder p-5">
-                <div class="font-display font-bold text-white mb-1">Suivi de santé RP</div>
-                <p class="text-sm text-vcmuted">Transport à l’hôpital et prise en charge médicale dans le respect du PainRP.</p>
+                <div class="font-display font-bold text-white mb-1">Interventions terrain</div>
+                <p class="text-sm text-vcmuted">Déploiement en ambulance ou secours sur les accidents, scènes graves et zones à risque.</p>
+              </div>
+              <div class="rounded-xl bg-vcbg/60 border border-vcborder p-5">
+                <div class="font-display font-bold text-white mb-1">Gestion médicale</div>
+                <p class="text-sm text-vcmuted">Hospitalisation, diagnostic et suivi de santé RP dans le respect du PainRP.</p>
               </div>
             </div>
           </div>
@@ -508,20 +520,24 @@
           <div class="space-y-5">
             <div>
               <h2 class="font-display font-bold text-2xl text-white mb-1">Gouvernement &amp; Justice</h2>
-              <p class="text-sm text-vcmuted">Encadrement des lois locales, tribunaux et gestion administrative de la ville.</p>
+              <p class="text-sm text-vcmuted">Collecte des taxes des entreprises, lois, gestion des fonds publics et procès.</p>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="rounded-xl bg-vcbg/60 border border-vcborder p-5">
+                <div class="font-display font-bold text-white mb-1">Taxes des entreprises</div>
+                <p class="text-sm text-vcmuted">Collecte des contributions légales pour financer les services publics (LSPD, BCSO, EMS).</p>
+              </div>
               <div class="rounded-xl bg-vcbg/60 border border-vcborder p-5">
                 <div class="font-display font-bold text-white mb-1">Lois</div>
-                <p class="text-sm text-vcmuted">Rédaction et mise à jour des règles locales.</p>
+                <p class="text-sm text-vcmuted">Rédaction, vote et mise à jour des textes encadrant la vie en ville.</p>
               </div>
               <div class="rounded-xl bg-vcbg/60 border border-vcborder p-5">
-                <div class="font-display font-bold text-white mb-1">Tribunaux</div>
-                <p class="text-sm text-vcmuted">Audiences, défense par avocat et jugements sur preuves RP.</p>
+                <div class="font-display font-bold text-white mb-1">Fonds publics</div>
+                <p class="text-sm text-vcmuted">Gestion transparente du budget destiné à la sécurité, aux secours et aux événements.</p>
               </div>
               <div class="rounded-xl bg-vcbg/60 border border-vcborder p-5">
-                <div class="font-display font-bold text-white mb-1">Gestion administrative</div>
-                <p class="text-sm text-vcmuted">Coordination des projets et de la vie publique de VCity.</p>
+                <div class="font-display font-bold text-white mb-1">Procès &amp; Justice</div>
+                <p class="text-sm text-vcmuted">Audiences, défense par avocat et jugements basés sur des preuves RP.</p>
               </div>
             </div>
           </div>
@@ -557,27 +573,70 @@
     function renderLegal() {
       return `
         <div class="space-y-6">
-          <div>
-            <h1 class="font-display font-bold text-3xl text-white mb-2">Légal &amp; Métiers</h1>
-            <p class="text-vcmuted text-sm sm:text-base">Les principales activités légales disponibles sur VCity.</p>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h1 class="font-display font-bold text-3xl text-white mb-2">Légal &amp; Métiers</h1>
+              <p class="text-vcmuted text-sm sm:text-base">Fonctionnement complet d’une entreprise légale sur VCity.</p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl vc-glass border border-vcborder text-xs text-white font-medium shrink-0">
+              <kbd class="px-1.5 py-0.5 rounded bg-vcbg border border-vcborder text-vcpink font-bold">F6</kbd> Menu entreprise légal
+            </div>
+          </div>
+
+          <div class="vc-card rounded-2xl p-5 sm:p-6 border-vcpink/30">
+            <h2 class="font-display font-bold text-lg text-white mb-1.5"><i class="fa-solid fa-scale-balanced text-vcpink mr-2"></i>Économie &amp; Tarifs libres</h2>
+            <p class="text-sm text-vcmuted leading-relaxed">
+              Nous n’avons aucun renseignement fixe sur l’économie et les tarifs du serveur in-game. C’est à vous de découvrir le marché, de négocier, de fixer vos prix et de développer votre propre jeu RP.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="vc-card rounded-2xl p-5">
+              <div class="w-9 h-9 rounded-xl bg-vcbright border border-vcborder flex items-center justify-center text-vcpink mb-3">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <h3 class="font-display font-bold text-white text-base mb-1.5">Chiffre d’affaires à faire</h3>
+              <p class="text-sm text-vcmuted leading-relaxed">Développez votre clientèle, vendez vos services ou produits et faites tourner la trésorerie de votre société.</p>
+            </div>
+            <div class="vc-card rounded-2xl p-5">
+              <div class="w-9 h-9 rounded-xl bg-vcbright border border-vcborder flex items-center justify-center text-vclavender mb-3">
+                <i class="fa-solid fa-users-gear"></i>
+              </div>
+              <h3 class="font-display font-bold text-white text-base mb-1.5">Gestion des employés</h3>
+              <p class="text-sm text-vcmuted leading-relaxed">Recrutez, formez, attribuez des grades et payez les salaires de vos employés à partir des revenus de l’entreprise.</p>
+            </div>
+            <div class="vc-card rounded-2xl p-5">
+              <div class="w-9 h-9 rounded-xl bg-vcbright border border-vcborder flex items-center justify-center text-indigo-300 mb-3">
+                <i class="fa-solid fa-landmark"></i>
+              </div>
+              <h3 class="font-display font-bold text-white text-base mb-1.5">Taxes au gouvernement</h3>
+              <p class="text-sm text-vcmuted leading-relaxed">Reversez une part / des taxes au Gouvernement pour financer les services publics (LSPD, BCSO, EMS) et maintenir l’économie légale.</p>
+            </div>
+            <div class="vc-card rounded-2xl p-5">
+              <div class="w-9 h-9 rounded-xl bg-vcbright border border-vcborder flex items-center justify-center text-vcpink mb-3">
+                <i class="fa-solid fa-sliders"></i>
+              </div>
+              <h3 class="font-display font-bold text-white text-base mb-1.5">Menu de gestion F6</h3>
+              <p class="text-sm text-vcmuted leading-relaxed">Pilotez votre entreprise, vos factures, vos employés et vos interactions professionnelles directement via la touche <strong class="text-white">F6</strong>.</p>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="vc-card rounded-2xl p-6">
               <h2 class="font-display font-bold text-xl text-white mb-2"><i class="fa-solid fa-wrench text-vcpink mr-2"></i>Mécano</h2>
-              <p class="text-sm text-vcmuted leading-relaxed">Réparations de véhicules, personnalisation esthétique et dépannage sur route pour tous les citoyens.</p>
+              <p class="text-sm text-vcmuted leading-relaxed">Réparations de véhicules, personnalisation esthétique, remorquage et dépannage sur route pour tous les citoyens.</p>
             </div>
-            <div class="vc-card rounded-2xl p-6 border-vcpink/35">
+            <div class="vc-card rounded-2xl p-6">
               <h2 class="font-display font-bold text-xl text-white mb-2"><i class="fa-solid fa-car text-vclavender mr-2"></i>Concessionnaire</h2>
-              <p class="text-sm text-vcmuted leading-relaxed">Aucun prix n’est affiché sur le wiki. Les tarifs sont consultables directement <strong class="text-white">au concessionnaire en jeu</strong> ou sur le <strong class="text-white">Tebex officiel</strong>.</p>
+              <p class="text-sm text-vcmuted leading-relaxed">Vente et conseil véhicules en jeu. Aucun prix fixe n’est publié ici : négociez et découvrez les tarifs directement sur le terrain.</p>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             ${[
               { icon: 'fa-solid fa-taxi', name: 'Taxi / Transport', desc: 'Déplacement de citoyens partout sur la carte.' },
-              { icon: 'fa-solid fa-store', name: 'Commerce', desc: 'Vente et gestion de boutiques en ville ou au Nord.' },
-              { icon: 'fa-solid fa-box', name: 'Livraison', desc: 'Acheminement de colis et approvisionnement.' }
+              { icon: 'fa-solid fa-store', name: 'Commerces', desc: 'Vente et gestion de boutiques en ville ou au Nord.' },
+              { icon: 'fa-solid fa-bell-concierge', name: 'Services & Livraison', desc: 'Prestations locales, acheminement et approvisionnement.' }
             ].map(m => `
               <div class="vc-card rounded-2xl p-5">
                 <div class="font-display font-bold text-white mb-1"><i class="${m.icon} text-vcpink mr-2"></i>${m.name}</div>
@@ -592,31 +651,95 @@
     function renderIllegal() {
       return `
         <div class="space-y-6">
-          <div>
-            <h1 class="font-display font-bold text-3xl text-white mb-2">Illégal &amp; Factions</h1>
-            <p class="text-vcmuted text-sm sm:text-base">Le RP illégal repose sur le fair-play, le respect des douanes et l’absence d’abus.</p>
-          </div>
-          <div class="vc-card rounded-2xl p-5 sm:p-6">
-            <h2 class="font-display font-bold text-lg text-white mb-2">Règles de base des scènes illégales</h2>
-            <ul class="space-y-2 text-sm text-vcmuted list-disc list-inside">
-              <li>Respecter le <strong class="text-white">FearRP</strong> et le <strong class="text-white">PainRP</strong> à chaque scène.</li>
-              <li>Respecter la séparation des <strong class="text-white">douanes</strong> entre le Nord (BCSO) et le Sud (LSPD).</li>
-              <li>Privilégier le <strong class="text-white">fair-play</strong>, le dialogue RP et ne jamais abuser des mécaniques du jeu.</li>
-              <li>Aucun prix ni chiffre d’argent n’est affiché sur le wiki.</li>
-            </ul>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="vc-card rounded-2xl p-5">
-              <div class="font-display font-bold text-white mb-1.5">Gangs de rue</div>
-              <p class="text-sm text-vcmuted">Groupes locaux avec une identité propre, présents dans leurs quartiers.</p>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h1 class="font-display font-bold text-3xl text-white mb-2">Illégal &amp; Factions</h1>
+              <p class="text-vcmuted text-sm sm:text-base">Trois paliers distincts encadrent la progression criminelle sur VCity.</p>
             </div>
-            <div class="vc-card rounded-2xl p-5">
-              <div class="font-display font-bold text-white mb-1.5">Organisations</div>
-              <p class="text-sm text-vcmuted">Structures plus organisées et discrètes basées sur des réseaux et des scènes RP.</p>
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl vc-glass border border-vcborder text-xs text-white font-medium shrink-0">
+              <kbd class="px-1.5 py-0.5 rounded bg-vcbg border border-vcborder text-vcpink font-bold">F7</kbd> Menu / Tablette illégal
             </div>
-            <div class="vc-card rounded-2xl p-5">
-              <div class="font-display font-bold text-white mb-1.5">Groupes indépendants</div>
-              <p class="text-sm text-vcmuted">Petites équipes autonomes menant leurs scènes dans le respect des règles.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Palier 1 : Gang -->
+            <div class="vc-card rounded-2xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-vcbright border border-vcborder text-[11px] font-semibold text-vcpink mb-3">
+                  Palier 1 — Début
+                </div>
+                <h2 class="font-display font-bold text-2xl text-white mb-2">Gang</h2>
+                <p class="text-sm text-vcmuted leading-relaxed mb-4">
+                  Le premier niveau de l’illégal, plus accessible pour démarrer en groupe et construire son identité sur le terrain.
+                </p>
+                <ul class="space-y-2 text-sm text-vcmuted list-disc list-inside">
+                  <li>Contrôle de quartier et présence de rue.</li>
+                  <li>Petits trafics et économie de proximité.</li>
+                  <li>Alliances et rivalités locales.</li>
+                </ul>
+              </div>
+              <div class="mt-5 pt-4 border-t border-vcborder text-xs text-vcmuted">
+                Idéal pour débuter dans l’illégal sur VCity.
+              </div>
+            </div>
+
+            <!-- Palier 2 : Organisation -->
+            <div class="vc-card rounded-2xl p-6 flex flex-col justify-between border-vclavender/40">
+              <div>
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-vcbright border border-vclavender/40 text-[11px] font-semibold text-vclavender mb-3">
+                  Palier 2 — Intermédiaire
+                </div>
+                <h2 class="font-display font-bold text-2xl text-white mb-2">Organisation</h2>
+                <p class="text-sm text-vcmuted leading-relaxed mb-4">
+                  Un réseau structuré opérant avec méthode et discrétion, bien au-dessus des petits groupes de rue.
+                </p>
+                <ul class="space-y-2 text-sm text-vcmuted list-disc list-inside">
+                  <li>Hiérarchie stricte et rôles bien définis.</li>
+                  <li>Activités discrètes et blanchiment.</li>
+                  <li>Trafic d’armes et coups coordonnés.</li>
+                </ul>
+              </div>
+              <div class="mt-5 pt-4 border-t border-vcborder text-xs text-vcmuted">
+                Demande un RP sérieux, constant et structuré.
+              </div>
+            </div>
+
+            <!-- Palier 3 : Cartel -->
+            <div class="vc-card rounded-2xl p-6 flex flex-col justify-between border-vcpink/60 bg-gradient-to-b from-vcbright/90 to-vccard/80 shadow-lg shadow-vcpink/10">
+              <div>
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full vc-gradient-bg text-[11px] font-bold text-vcbg mb-3">
+                  <i class="fa-solid fa-crown"></i> Palier 3 — Le plus gros palier
+                </div>
+                <h2 class="font-display font-bold text-2xl text-white mb-2">Cartel</h2>
+                <p class="text-sm text-vcmuted leading-relaxed mb-4">
+                  Le palier le <strong class="text-white">plus gros et le plus prestigieux</strong> des 3 à obtenir. Un véritable empire criminel au sommet du serveur.
+                </p>
+                <ul class="space-y-2 text-sm text-vcmuted list-disc list-inside">
+                  <li>Contrôle de gros réseaux et ressources étendues.</li>
+                  <li>Influence majeure sur l’ensemble de la ville et du Nord.</li>
+                  <li>Conditions d’obtention très strictes et dossiers solides.</li>
+                </ul>
+              </div>
+              <div class="mt-5 pt-4 border-t border-vcpink/30 text-xs font-medium text-vcpink">
+                Réservé aux groupes les plus investis et exemplaires en RP.
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="vc-card rounded-2xl p-5 sm:p-6 border-vclavender/35">
+              <h2 class="font-display font-bold text-lg text-white mb-2"><i class="fa-solid fa-box-open text-vcpink mr-2"></i>Starter Packs disponibles</h2>
+              <p class="text-sm text-vcmuted leading-relaxed">
+                Des <strong class="text-white">Starter Packs</strong> sont disponibles <strong class="text-white">en jeu</strong>, via la <strong class="text-white">boutique F1</strong> ou sur <strong class="text-white">discord.gg/vcity</strong> pour démarrer une activité illégale avec une base de groupe.
+              </p>
+            </div>
+            <div class="vc-card rounded-2xl p-5 sm:p-6">
+              <h2 class="font-display font-bold text-lg text-white mb-2">Règles de base des scènes illégales</h2>
+              <ul class="space-y-1.5 text-sm text-vcmuted list-disc list-inside">
+                <li>Respecter le <strong class="text-white">FearRP</strong> et le <strong class="text-white">PainRP</strong> à chaque scène.</li>
+                <li>Respecter la frontière des <strong class="text-white">douanes</strong> entre le Nord (BCSO) et le Sud (LSPD).</li>
+                <li>Privilégier le <strong class="text-white">fair-play</strong>, le dialogue RP et utiliser la tablette illégale via <strong class="text-white">F7</strong>.</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -627,9 +750,35 @@
       return `
         <div class="space-y-6 max-w-4xl mx-auto">
           <div>
-            <h1 class="font-display font-bold text-3xl text-white mb-2">Règlement In-Game</h1>
+            <h1 class="font-display font-bold text-3xl text-white mb-2">Règlement In-Game &amp; Guide des touches</h1>
             <p class="text-vcmuted text-sm sm:text-base">Cliquez sur une règle pour afficher son explication.</p>
           </div>
+
+          <section class="vc-card rounded-2xl p-5 sm:p-6 border-vcpink/30">
+            <div class="flex items-center gap-2 mb-3">
+              <i class="fa-solid fa-keyboard text-vcpink"></i>
+              <h2 class="font-display font-bold text-lg text-white">Touches In-Game</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mb-3">
+              ${[
+                { k: 'F1', desc: 'Téléphone / Boutique' },
+                { k: 'F5', desc: 'Menu personnel' },
+                { k: 'F6', desc: 'Menu entreprise légal' },
+                { k: 'F7', desc: 'Menu / Tablette illégal' },
+                { k: 'F10', desc: 'Menu staff' },
+                { k: 'F11', desc: 'NoClip' }
+              ].map(t => `
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-vcbg/70 border border-vcborder">
+                  <kbd class="px-2.5 py-1 rounded-lg bg-vcbright border border-vcborder text-vcpink font-display font-bold text-xs shrink-0">${t.k}</kbd>
+                  <span class="text-sm text-white font-medium">${t.desc}</span>
+                </div>
+              `).join('')}
+            </div>
+            <p class="text-xs text-vcmuted leading-relaxed">
+              Le reste correspond aux touches de base du jeu. Toutes les touches restent tout de même entièrement ajustables directement dans les <strong class="text-white">Paramètres &gt; Configuration des touches</strong>.
+            </p>
+          </section>
+
           <div class="space-y-3">
             ${RULES.map((r, i) => `
               <div class="vc-card rounded-2xl overflow-hidden">
