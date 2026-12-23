@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VCity Wiki — Documentation Officielle RP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            vcbg: '#140d21',
+            vcpanel: '#1b122c',
+            vccard: '#23173a',
+            vcborder: '#352454',
+            vcpink: '#f5a9d0',
+            vcmagenta: '#e879f9',
+            vclavender: '#a855f7',
+            vcviolet: '#8b5cf6',
+            vcindigo: '#4f46e5',
+            vctext: '#f8f4ff',
+            vcmuted: '#b8a9d1',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base atmosphere & scrollbars */
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #140d21;
+      color: #f8f4ff;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(232, 121, 249, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(79, 70, 229, 0.12), transparent 45%);
+    }
+
+    /* Ultra-subtle synthwave scanlines */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(255, 255, 255, 0.015) 3px,
+        rgba(255, 255, 255, 0.015) 4px
+      );
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #140d21; }
+    ::-webkit-scrollbar-thumb { background: #352454; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a855f7; }
+
+    .vc-gradient-text {
+      background: linear-gradient(125deg, #f5a9d0 0%, #e879f9 35%, #a855f7 70%, #818cf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .vc-glow {
+      box-shadow: 0 0 0 1px rgba(232, 121, 249, 0.22), 0 14px 40px -15px rgba(168, 85, 247, 0.35);
+    }
+
+    .vc-glow-hover:hover {
+      box-shadow: 0 0 0 1px rgba(245, 169, 208, 0.4), 0 12px 30px -10px rgba(232, 121, 249, 0.28);
+    }
+
+    /* Banner sunset + grid */
+    .hero-synthwave {
+      background:
+        radial-gradient(circle at 80% 35%, rgba(245, 169, 208, 0.28) 0%, rgba(232, 121, 249, 0.14) 28%, rgba(139, 92, 246, 0.08) 52%, transparent 72%),
+        linear-gradient(135deg, #211338 0%, #1b122c 50%, #1e1640 100%);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-enter { animation: fadeSlide 0.22s ease-out forwards; }
+
+    /* Content typography */
+    .wiki-prose h2 {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #f8f4ff;
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #352454;
+      scroll-margin-top: 88px;
+    }
+    .wiki-prose h3 {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: #f5a9d0;
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      scroll-margin-top: 88px;
+    }
+    .wiki-prose p {
+      color: #d8cceb;
+      line-height: 1.75;
+      margin-bottom: 1rem;
+      font-size: 0.96rem;
+    }
+    .wiki-prose ul {
+      list-style: disc;
+      padding-left: 1.4rem;
+      margin-bottom: 1.1rem;
+      color: #d8cceb;
+      space-y: 0.4rem;
+    }
+    .wiki-prose li {
+      margin-bottom: 0.4rem;
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+    .wiki-prose code {
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(232, 121, 249, 0.28);
+      color: #f5a9d0;
+      padding: 0.12rem 0.42rem;
+      border-radius: 0.4rem;
+      font-size: 0.85em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-vcmagenta/30 selection:text-white overflow-x-hidden">
+  <!-- Subtle scanlines overlay -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- TOP HEADER BAR -->
+  <header class="sticky top-0 z-40 h-16 border-b border-vcborder/90 bg-vcpanel/85 backdrop-blur-xl">
+    <div class="max-w-[1600px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+      <!-- Left: Mobile toggle + Brand Logo -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button id="mobileMenuBtn" aria-label="Ouvrir le menu" class="lg:hidden p-2 rounded-xl border border-vcborder bg-vccard text-vcmuted hover:text-white hover:border-vcmagenta/50 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <button onclick="navigate('bienvenue')" class="flex items-center gap-3 group cursor-pointer">
+          <!-- Stylized VC SVG Logo inspired by Vice City image -->
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2a1945] to-[#1a1030] border border-vcborder group-hover:border-vcmagenta/60 flex items-center justify-center shadow-lg shadow-vclavender/20 transition">
+            <svg viewBox="0 0 64 40" class="w-7 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="vcLogoGrad" x1="0" y1="0" x2="64" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f5a9d0"/>
+                  <stop offset="45%" stop-color="#e879f9"/>
+                  <stop offset="100%" stop-color="#818cf8"/>
+                </linearGradient>
+              </defs>
+              <path d="M5 7L17.5 31C18.8 33.4 22.3 33.4 23.6 31L36 7" stroke="url(#vcLogoGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M57 10H38.5C32.5 10 29 14 29 20C29 26 32.5 30 38.5 30H54" stroke="url(#vcLogoGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="text-left leading-tight">
+            <div class="font-display font-bold text-lg tracking-tight text-white flex items-center gap-1.5">
+              <span>VCity</span>
+              <span class="vc-gradient-text">Wiki</span>
+            </div>
+            <div class="text-[10px] uppercase tracking-[0.2em] text-vcmuted">Documentation RP</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Center: Instant Search Trigger (Ctrl + K) -->
+      <div class="flex-1 max-w-md hidden sm:flex justify-center">
+        <button onclick="openSearchModal()" class="w-full flex items-center justify-between gap-3 px-4 py-2 rounded-xl bg-vccard/80 border border-vcborder hover:border-vcmagenta/50 text-sm text-vcmuted hover:text-white transition cursor-pointer">
+          <span class="flex items-center gap-2.5 truncate">
+            <svg class="w-4 h-4 text-vcpink shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35"/></svg>
+            <span class="truncate">Rechercher dans le wiki...</span>
+          </span>
+          <kbd class="px-2 py-0.5 rounded-md bg-vcpanel border border-vcborder text-[11px] font-semibold text-vcpink shrink-0">Ctrl + K</kbd>
+        </button>
+      </div>
+
+      <!-- Right: Status Badge + Search Icon (mobile) + Discord Button -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button onclick="openSearchModal()" aria-label="Rechercher" class="sm:hidden p-2 rounded-xl bg-vccard border border-vcborder text-vcpink">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35"/></svg>
+        </button>
+
+        <span class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-vccard border border-vcmagenta/30 text-vcpink">
+          <span class="w-2 h-2 rounded-full bg-vcmagenta animate-pulse"></span>
+          Saison 2 • Ouvert
+        </span>
+
+        <button onclick="showToast('Lien d’invitation Discord : discord.gg/vcityrp (copié dans le presse-papiers)')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-vcmagenta via-vclavender to-vcindigo hover:opacity-95 text-white text-sm font-semibold shadow-lg shadow-vclavender/25 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+          <span class="hidden sm:inline">Rejoindre Discord</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN 3-COLUMN DOCUMENTATION LAYOUT -->
+  <div class="max-w-[1600px] mx-auto flex min-h-[calc(100vh-4rem)] relative">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-40 lg:hidden"></div>
+
+    <!-- LEFT FIXED SIDEBAR -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 lg:top-16 left-0 z-50 lg:z-20 w-[280px] h-full lg:h-[calc(100vh-4rem)] bg-vcpanel/95 lg:bg-vcpanel/70 border-r border-vcborder overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+      <div class="lg:hidden flex items-center justify-between px-4 py-3.5 border-b border-vcborder">
+        <span class="font-display font-bold text-white">Navigation VCity</span>
+        <button id="closeSidebarBtn" class="p-1.5 rounded-lg text-vcmuted hover:text-white hover:bg-vccard">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav id="sidebarNav" class="p-4 space-y-2 flex-1"></nav>
+
+      <div class="p-4 border-t border-vcborder text-xs text-vcmuted flex items-center justify-between">
+        <span>VCity RP • Build 2.4</span>
+        <span class="text-vcpink font-semibold">FR</span>
+      </div>
+    </aside>
+
+    <!-- CENTER ARTICLE CONTENT -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-12 py-6 sm:py-8">
+      <!-- Breadcrumb -->
+      <nav id="breadcrumb" aria-label="Fil d'ariane" class="flex items-center flex-wrap gap-2 text-xs text-vcmuted mb-6"></nav>
+
+      <!-- Dynamic Page Container -->
+      <article id="pageContent" class="max-w-4xl mx-auto page-enter"></article>
+
+      <!-- Previous / Next Page Navigation -->
+      <div id="prevNextNav" class="max-w-4xl mx-auto mt-12 pt-6 border-t border-vcborder grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+      <!-- Footer -->
+      <footer class="max-w-4xl mx-auto mt-10 pt-6 border-t border-vcborder/60 text-xs text-vcmuted flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>© 2026 <strong class="text-white">VCity Roleplay</strong> — Wiki officiel communautaire.</span>
+        <span>Serveur francophone • Ambiance Vice City Synthwave</span>
+      </footer>
+    </main>
+
+    <!-- RIGHT INTERACTIVE TABLE OF CONTENTS ("Sur cette page") -->
+    <aside class="hidden xl:block w-64 shrink-0 sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto px-5 py-8 border-l border-vcborder/50">
+      <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-vcpink mb-3 flex items-center gap-2">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h14"/></svg>
+        Sur cette page
+      </div>
+      <nav id="tocNav" class="space-y-1 text-xs border-l border-vcborder pl-3"></nav>
+    </aside>
+  </div>
+
+  <!-- QUICK SEARCH MODAL (CTRL + K) -->
+  <div id="searchModal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-2xl bg-vcpanel border border-vcborder shadow-2xl vc-glow overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-vcborder">
+        <svg class="w-5 h-5 text-vcpink shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35"/></svg>
+        <input
+          id="modalSearchInput"
+          type="text"
+          autocomplete="off"
+          placeholder="Rechercher un guide, un métier, une règle, un véhicule..."
+          class="w-full bg-transparent text-white placeholder-vcmuted text-sm focus:outline-none"
+        />
+        <button onclick="closeSearchModal()" class="px-2 py-1 rounded-lg bg-vccard border border-vcborder text-[11px] text-vcmuted hover:text-white cursor-pointer">Échap</button>
+      </div>
+      <div id="modalSearchResults" class="max-h-[55vh] overflow-y-auto p-2 space-y-1"></div>
+      <div class="px-4 py-2.5 border-t border-vcborder bg-vcbg/60 text-[11px] text-vcmuted flex items-center justify-between">
+        <span>Tapez un mot-clé pour filtrer instantanément.</span>
+        <span>Raccourci : <strong class="text-vcpink">Ctrl + K</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-vcpanel border border-vcmagenta/40 text-sm text-white shadow-2xl vc-glow flex items-center gap-2.5"></div>
+
+  <script>
+    // =========================================================
+    // 1. SIDEBAR CATEGORIES & NAVIGATION TREE
+    // =========================================================
+    const CATEGORIES = [
+      {
+        id: 'demarrage',
+        title: 'Démarrage',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>`,
+        pages: ['bienvenue', 'connexion', 'reglement-general']
+      },
+      {
+        id: 'vie-en-ville',
+        title: 'Vie en ville',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l8-4 8 4v14M9 21v-4h6v4"/>`,
+        pages: ['metiers-legaux', 'entreprises', 'economie', 'permis-licences']
+      },
+      {
+        id: 'services-publics',
+        title: 'Services Publics',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>`,
+        pages: ['police-vcpd', 'urgences-vcfd', 'gouvernement']
+      },
+      {
+        id: 'illegal',
+        title: 'Monde Illégal',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>`,
+        pages: ['reglement-illegal', 'gangs', 'trafics-braquages']
+      },
+      {
+        id: 'catalogue',
+        title: 'Catalogue',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M5 17H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h11l4 4h3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2M7 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0zm10 0a2 2 0 1 0 4 0 2 2 0 0 0-4 0z"/>`,
+        pages: ['vehicules', 'immobilier']
+      },
+      {
+        id: 'guides',
+        title: 'Guides & Touches',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>`,
+        pages: ['touches-commandes', 'faq']
+      }
+    ];
+
+    // =========================================================
+    // 2. VEHICLES & KEYBINDS DATA (FOR FILTERABLE TABLES)
+    // =========================================================
+    const VEHICLES_DATA = [
+      { model: 'VC Pulse GT', cat: 'Sportives', price: '195 000 $', speed: '328 km/h', trunk: '35 kg' },
+      { model: 'Sunset Coupe RS', cat: 'Sportives', price: '148 000 $', speed: '305 km/h', trunk: '30 kg' },
+      { model: 'Neon Drift X', cat: 'Sportives', price: '112 000 $', speed: '286 km/h', trunk: '40 kg' },
+      { model: 'Miami Classic 86', cat: 'Classiques', price: '68 000 $', speed: '235 km/h', trunk: '45 kg' },
+      { model: 'Boulevard Cruiser', cat: 'Berlines', price: '54 000 $', speed: '220 km/h', trunk: '65 kg' },
+      { model: 'Palm SUV Lux', cat: 'SUV', price: '89 000 $', speed: '215 km/h', trunk: '120 kg' },
+      { model: 'Cargo Express Van', cat: 'Utilitaires', price: '36 000 $', speed: '165 km/h', trunk: '240 kg' },
+      { model: 'Viper Moto R', cat: 'Motos', price: '42 500 $', speed: '292 km/h', trunk: '10 kg' }
+    ];
+
+    const KEYBINDS_DATA = [
+      { key: 'F1', type: 'Touche', action: 'Ouvrir le téléphone portable' },
+      { key: 'F2', type: 'Touche', action: 'Ouvrir l’inventaire personnel' },
+      { key: 'F3', type: 'Touche', action: 'Menu d’animations & emotes' },
+      { key: 'F5', type: 'Touche', action: 'Menu personnel / Factures / Papiers' },
+      { key: 'G', type: 'Touche', action: 'Mettre / retirer la ceinture de sécurité' },
+      { key: 'U', type: 'Touche', action: 'Verrouiller / déverrouiller son véhicule' },
+      { key: 'N', type: 'Touche', action: 'Parler à la radio (si équipée)' },
+      { key: 'ALT', type: 'Touche', action: 'Oeil / Interaction contextuelle (Third-Eye)' },
+      { key: '/me [action]', type: 'Commande', action: 'Décrire une action physique de votre personnage' },
+      { key: '/do [contexte]', type: 'Commande', action: 'Décrire un élément visible ou une ambiance de scène' },
+      { key: '/report [message]', type: 'Commande', action: 'Contacter un membre du staff en jeu' },
+      { key: '/ooc [message]', type: 'Commande', action: 'Message hors-RP de proximité (à utiliser rarement)' }
+    ];
+
+    // =========================================================
+    // 3. CALLOUT & ACCORDION HTML HELPERS
+    // =========================================================
+    function callout(type, title, text) {
+      const styles = {
+        info: {
+          wrap: 'bg-vclavender/10 border-vclavender/40',
+          label: 'text-vclavender',
+          icon: `<circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-4m0-4h.01"/>`
+        },
+        warn: {
+          wrap: 'bg-vcmagenta/10 border-vcmagenta/45',
+          label: 'text-vcpink',
+          icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>`
+        },
+        important: {
+          wrap: 'bg-vcindigo/15 border-vcviolet/50',
+          label: 'text-indigo-300',
+          icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/>`
+        }
+      };
+      const s = styles[type] || styles.info;
+      return `
+        <div class="my-5 rounded-2xl border p-4 sm:p-5 flex gap-3.5 ${s.wrap}">
+          <svg class="w-5 h-5 shrink-0 mt-0.5 ${s.label}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${s.icon}</svg>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider mb-1 ${s.label}">${title}</div>
+            <div class="text-sm text-vctext/90 leading-relaxed">${text}</div>
+          </div>
+        </div>`;
+    }
+
+    function accordion(items, groupId) {
+      return `
+        <div class="my-5 space-y-2.5">
+          ${items.map((item, idx) => `
+            <div class="rounded-2xl border border-vcborder bg-vcpanel/80 overflow-hidden">
+              <button onclick="toggleAccordion('${groupId}-${idx}')" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-vccard/60 transition cursor-pointer">
+                <span class="font-display font-semibold text-[15px] text-white">${item.q}</span>
+                <svg id="acc-icon-${groupId}-${idx}" class="w-4 h-4 text-vcpink shrink-0 transition-transform ${idx === 0 ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7"/></svg>
+              </button>
+              <div id="acc-body-${groupId}-${idx}" class="${idx === 0 ? '' : 'hidden'} px-5 pb-4 pt-1 text-sm text-vcmuted leading-relaxed border-t border-vcborder/50">
+                ${item.a}
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+    }
+
+    function toggleAccordion(id) {
+      const body = document.getElementById('acc-body-' + id);
+      const icon = document.getElementById('acc-icon-' + id);
+      if (body && icon) {
+        body.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+      }
+    }
+
+    // =========================================================
+    // 4. COMPLETE WIKI PAGES (100% FRENCH)
+    // =========================================================
+    const PAGES = {
+      'bienvenue': {
+        category: 'Démarrage',
+        title: 'Bienvenue sur VCity',
+        description: 'Votre guide complet pour vivre une expérience Roleplay inoubliable sous les néons de la baie.',
+        keywords: 'accueil synthwave vice city presentation debuter wiki',
+        render: () => `
+          <!-- Synthwave Hero Banner with subtle palm SVG -->
+          <div class="relative overflow-hidden rounded-3xl border border-vcborder hero-synthwave p-6 sm:p-10 mb-8 vc-glow">
+            <!-- Decorative Palm Silhouettes -->
+            <svg class="absolute -bottom-2 -right-4 w-56 sm:w-72 h-56 sm:h-72 text-[#140d21]/60 pointer-events-none select-none" viewBox="0 0 200 200" fill="currentColor">
+              <path d="M128 200 C128 150, 134 118, 146 84 C130 78, 110 82, 92 98 C108 72, 125 65, 144 70 C122 54, 102 52, 82 64 C104 42, 126 42, 148 56 C140 34, 128 20, 108 16 C134 14, 152 28, 158 54 C168 34, 184 24, 200 26 C182 36, 172 48, 166 64 C180 58, 192 60, 200 68 C184 68, 172 74, 162 84 C150 120, 146 154, 146 200 Z"/>
+            </svg>
+            <div class="relative z-10 max-w-2xl">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-vcmagenta/15 border border-vcmagenta/35 text-vcpink mb-4">
+                Saison 2 • Miami / Synthwave RP
+              </span>
+              <h1 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight mb-4">
+                Explorez l’univers de <span class="vc-gradient-text">VCity</span>
+              </h1>
+              <p class="text-vcmuted text-sm sm:text-base leading-relaxed mb-6">
+                Bienvenue sur la documentation officielle de VCity Roleplay. Retrouvez nos règles, métiers, services publics, catalogue de véhicules et guides de démarrage au même endroit.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <button onclick="navigate('connexion')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-vcmagenta to-vcindigo hover:opacity-95 text-white text-sm font-semibold shadow-lg transition cursor-pointer">
+                  Commencer l’aventure
+                </button>
+                <button onclick="openSearchModal()" class="px-5 py-2.5 rounded-xl bg-vcpanel/90 border border-vcborder hover:border-vcpink/50 text-white text-sm font-semibold transition cursor-pointer">
+                  Rechercher (Ctrl + K)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <h2>Accès rapides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-5">
+            ${quickCard('connexion', 'Débuter', 'Installation, FiveM, micro et premiers pas en ville.', 'from-vcpink/20 to-vcmagenta/10')}
+            ${quickCard('reglement-general', 'Règlement', 'Les règles essentielles pour un RP respectueux et immersif.', 'from-vclavender/20 to-vcindigo/15')}
+            ${quickCard('metiers-legaux', 'Métiers', 'Carrières légales, entreprises et évolution salariale.', 'from-indigo-500/20 to-vcviolet/15')}
+            ${quickCard('reglement-illegal', 'Illégal', 'Cadre des gangs, trafics nocturnes et braquages.', 'from-fuchsia-500/20 to-pink-500/10')}
+          </div>
+
+          <h2>À propos de la Saison 2</h2>
+          <p>
+            Cette nouvelle saison met l’accent sur un équilibre économique réaliste, des interactions fluides entre les citoyens et les forces de l’ordre (VCPD), ainsi qu’une ambiance nocturne inspirée des avenues bordées de palmiers.
+          </p>
+          ${callout('info', 'Astuce', 'Utilisez le raccourci <code>Ctrl + K</code> n’importe où sur le site pour trouver instantanément une règle, une touche clavier ou le prix d’un véhicule.')}
+        `
+      },
+
+      'connexion': {
+        category: 'Démarrage',
+        title: 'Connexion & Installation',
+        description: 'Comment rejoindre le serveur FiveM VCity en moins de 5 minutes.',
+        keywords: 'fivem discord micro installer rejoindre serveur',
+        render: () => `
+          <h2>Prérequis techniques</h2>
+          <p>Pour jouer sur VCity dans les meilleures conditions, assurez-vous de disposer des éléments suivants :</p>
+          <ul>
+            <li>Une copie légale de <strong>Grand Theft Auto V</strong> sur PC (Steam, Epic Games ou Rockstar Launcher).</li>
+            <li>Le client <strong>FiveM</strong> installé et à jour.</li>
+            <li>Un microphone fonctionnel (obligatoire pour toutes les interactions RP).</li>
+            <li>L’application <strong>Discord</strong> ouverte en arrière-plan pour la synchronisation de votre rôle.</li>
+          </ul>
+
+          <h2>Étapes de connexion</h2>
+          <h3>1. Rejoindre le Discord</h3>
+          <p>Rendez-vous sur notre serveur Discord officiel afin de lire les annonces, récupérer l’adresse de connexion et valider votre accès si la whitelist est active.</p>
+          <h3>2. Lancer FiveM & se connecter</h3>
+          <p>Ouvrez FiveM, appuyez sur <code>F8</code> puis tapez <code>connect play.vcityrp.fr</code> ou recherchez <strong>VCity RP</strong> dans la liste des serveurs français.</p>
+          <h3>3. Créer votre personnage</h3>
+          <p>Choisissez un prénom et un nom réalistes (ex : <em>Lucas Moreau</em>, <em>Sofia Bennett</em>). Les noms humoristiques ou de célébrités sont refusés.</p>
+
+          ${callout('warn', 'Attention', 'Vérifiez que votre entrée micro et votre volume de sortie sont correctement configurés dans les paramètres <strong>Voice Chat</strong> de GTA V avant de quitter l’aéroport.')}
+        `
+      },
+
+      'reglement-general': {
+        category: 'Démarrage',
+        title: 'Règlement Général',
+        description: 'Le socle commun à respecter par tous les joueurs de VCity.',
+        keywords: 'regles fearrp metagaming powergaming freekill rp',
+        render: () => `
+          <h2>Principes fondamentaux</h2>
+          <p>Le Roleplay repose sur le fair-play, la cohérence et le plaisir partagé. Chaque décision prise par votre personnage doit avoir du sens dans l’univers de VCity.</p>
+
+          ${callout('important', 'Important', 'La méconnaissance du règlement ne constitue jamais une excuse valable en cas de sanction administrative.')}
+
+          <h2>Définitions essentielles</h2>
+          ${accordion([
+            { q: 'FearRP (Réalisme de la peur)', a: 'Votre personnage craint pour sa vie. Si vous êtes tenu en joue par plusieurs individus armés en situation d’infériorité, vous devez coopérer de manière réaliste.' },
+            { q: 'PowerGaming', a: 'Interdiction d’imposer une action à un autre joueur sans lui laisser de réaction possible, ou d’abuser de la physique du jeu (ex : monter une falaise en sportive).' },
+            { q: 'MetaGaming', a: 'Toute utilisation d’informations obtenues hors-RP (Discord, streams, wiki) pour avantager votre personnage en jeu est strictement sanctionnée.' },
+            { q: 'NoRP / MassRP', a: 'Vous devez considérer la ville comme peuplée en permanence (caméras dans les commerces, témoins potentiels en centre-ville, police à proximité du commissariat).' },
+            { q: 'FreeKill & CarKill', a: 'Tuer un joueur ou l’écraser volontairement sans scène RP valable et préalable est strictement interdit.' }
+          ], 'regles-gen')}
+        `
+      },
+
+      'metiers-legaux': {
+        category: 'Vie en ville',
+        title: 'Métiers Légaux',
+        description: 'Débutez votre vie civile avec des emplois accessibles dès votre arrivée.',
+        keywords: 'jobs travail salaire debutant livreur pecheur mecano',
+        render: () => `
+          <h2>Emplois intérimaires (sans candidature)</h2>
+          <p>Disponibles directement à l’Agence pour l’Emploi au centre-ville, ces métiers vous permettent de financer votre premier véhicule et votre logement :</p>
+          <ul>
+            <li><strong>Livreur Express :</strong> Tournées de colis entre le port et les commerces (~1 400 $ / trajet).</li>
+            <li><strong>Éboueur Municipal :</strong> Collecte en duo ou en solo dans les quartiers résidentiels (~1 100 $ / secteur).</li>
+            <li><strong>Pêcheur / Docker :</strong> Activité côtière calme avec revente directe au marché local.</li>
+          </ul>
+
+          <h2>Métiers qualifiés</h2>
+          <p>Les postes de <strong>mécanicien</strong>, <strong>concessionnaire</strong> ou <strong>agent immobilier</strong> offrent des commissions avantageuses et une véritable progression hiérarchique.</p>
+          ${callout('info', 'Astuce', 'Privilégiez la collaboration avec d’autres joueurs : les interactions en équipe rapportent souvent des primes bonus sur VCity.')}
+        `
+      },
+
+      'entreprises': {
+        category: 'Vie en ville',
+        title: 'Entreprises & Sociétés',
+        description: 'Comment créer, reprendre ou gérer une entreprise privée à Vcity.',
+        keywords: 'patron societe garage bar club dossier',
+        render: () => `
+          <h2>Reprendre une entreprise existante</h2>
+          <p>Les garages, clubs de nuit, concessions et restaurants peuvent être repris via un dossier déposé auprès du Gouvernement (onglet <code>#dossiers-entreprises</code> sur Discord).</p>
+          <h2>Obligations de gestion</h2>
+          <ul>
+            <li>Assurer une présence minimale régulière et recruter des employés actifs.</li>
+            <li>Tenir une comptabilité saine (factures via <code>F5</code>, versement des salaires).</li>
+            <li>Respecter la grille tarifaire maximale fixée pour les biens de première nécessité.</li>
+          </ul>
+          ${callout('warn', 'Attention', 'Une entreprise inactive pendant plus de 14 jours sans justification préalable peut être remise en adjudication par la ville.')}
+        `
+      },
+
+      'economie': {
+        category: 'Vie en ville',
+        title: 'Économie & Salaires',
+        description: 'Comprendre le coût de la vie, les taxes et les tranches de revenus.',
+        keywords: 'argent banque salaire taxe impots dollar',
+        render: () => `
+          <h2>Équilibre économique</h2>
+          <p>L’économie de VCity est conçue pour valoriser le temps de jeu et les scènes RP plutôt que le farming intensif. Un citoyen actif peut acheter son premier véhicule sportif après quelques jours d’activité régulière.</p>
+          <h2>Fourchettes de revenus</h2>
+          <ul>
+            <li><strong>Intérim :</strong> 2 500 $ – 4 000 $ / heure.</li>
+            <li><strong>Entreprises privées :</strong> 3 500 $ – 6 500 $ / heure + primes.</li>
+            <li><strong>Services Publics (VCPD / VCFD) :</strong> 4 000 $ – 7 500 $ / heure selon le grade.</li>
+          </ul>
+          ${callout('info', 'Astuce', 'Pensez à déposer vos liquidités en banque régulièrement : tout argent liquide sur vous peut être volé lors d’un braquage conforme au règlement.')}
+        `
+      },
+
+      'permis-licences': {
+        category: 'Vie en ville',
+        title: 'Permis & Licences',
+        description: 'Auto-école, permis poids lourd, port d’armes légal (PPA).',
+        keywords: 'permis conduire auto ecole ppa arme licence',
+        render: () => `
+          <h2>Permis de conduire</h2>
+          <p>L’auto-école propose les examens <strong>Code + Pratique</strong> pour les catégories Moto (A), Voiture (B) et Poids Lourd (C). Un contrôle sans permis expose à une amende et à la mise en fourrière du véhicule.</p>
+          <h2>Permis de Port d’Armes (PPA)</h2>
+          <p>Délivré uniquement après visite médicale au VCFD et validation du casier judiciaire vierge par le VCPD. Le PPA autorise uniquement les armes de poing de catégorie civile.</p>
+        `
+      },
+
+      'police-vcpd': {
+        category: 'Services Publics',
+        title: 'Police (VCPD)',
+        description: 'Organisation, recrutement et unités du Vice City Police Department.',
+        keywords: 'police vcpd flic commissariat recrutement swat',
+        render: () => `
+          <h2>Missions du VCPD</h2>
+          <p>Le <strong>VCPD</strong> veille à la sécurité des citoyens, gère les enquêtes criminelles, encadre la sécurité routière et intervient lors des braquages ou prises d’otages.</p>
+          <h2>Divisions disponibles</h2>
+          <ul>
+            <li><strong>Patrouille Générale :</strong> Cœur du service, interventions urbaines et contrôles.</li>
+            <li><strong>Unité Rapide (Interceptor) :</strong> Poursuites autoroutières et infractions routières graves.</li>
+            <li><strong>CID (Enquêtes) :</strong> Filatures, dossiers judiciaires et démantèlement de réseaux.</li>
+          </ul>
+          ${callout('important', 'Important', 'Les recrutements s’ouvrent chaque dimanche sur le Discord officiel. Un casier vierge est obligatoire.')}
+        `
+      },
+
+      'urgences-vcfd': {
+        category: 'Services Publics',
+        title: 'Urgences & Hôpital (VCFD)',
+        description: 'Secours médicaux, ambulances, visites médicales et neutralité.',
+        keywords: 'ems hopital medecin vcfd urgence soin ambulance',
+        render: () => `
+          <h2>Rôle des secours</h2>
+          <p>Les équipes du <strong>VCFD</strong> interviennent 24h/24 sur les accidents, malaises et blessures graves. Elles assurent également les certificats médicaux requis pour le PPA.</p>
+          <h2>Neutralité médicale</h2>
+          <p>Le personnel soignant reste strictement neutre entre les factions légales et illégales. Toute prise d’otage ou agression gratuite sur un médecin en service est sévèrement sanctionnée.</p>
+        `
+      },
+
+      'gouvernement': {
+        category: 'Services Publics',
+        title: 'Gouvernement & Justice',
+        description: 'Législation, avocats, procès et gestion de la métropole.',
+        keywords: 'maire juge avocat loi tribunal justice',
+        render: () => `
+          <h2>Pouvoir exécutif & judiciaire</h2>
+          <p>Le Gouvernement vote les taxes municipales, gère les subventions des entreprises et supervise le Tribunal de VCity.</p>
+          <h2>Droit à un avocat</h2>
+          <p>Tout citoyen placé en garde à vue par le VCPD peut demander l’assistance d’un avocat avant tout interrogatoire formel ou jugement.</p>
+        `
+      },
+
+      'reglement-illegal': {
+        category: 'Monde Illégal',
+        title: 'Règlement Illégal',
+        description: 'Le cadre strict des scènes criminelles pour préserver le plaisir de tous.',
+        keywords: 'illegal braquage otage gang regles crime',
+        render: () => `
+          <h2>Esprit du RP Illégal</h2>
+          <p>L’illégal sur VCity doit raconter une histoire (tensions, négociations, filatures) et non se résumer à des fusillades répétées.</p>
+          ${callout('warn', 'Attention', 'Il est interdit de braquer un joueur dans un rayon de 100 mètres autour d’un point de spawn, de l’hôpital ou du commissariat.')}
+          <h2>Points clés</h2>
+          ${accordion([
+            { q: 'Prises d’otages', a: 'Un otage doit toujours être un joueur consentant au RP (pas un complice déguisé). Aucun montant abusif ne peut être exigé au VCPD.' },
+            { q: 'Respect du Fair-Play', a: 'Limitez la durée des poursuites et évitez les véhicules blindés non autorisés lors des petits braquages.' }
+          ], 'illegal-rules')}
+        `
+      },
+
+      'gangs': {
+        category: 'Monde Illégal',
+        title: 'Gangs & Organisations',
+        description: 'Effectifs autorisés, territoires et création de groupes officiels.',
+        keywords: 'gang mafia cartel organisation territoire',
+        render: () => `
+          <h2>Créer une organisation</h2>
+          <p>Tout groupe souhaitant contrôler un quartier ou un trafic doit présenter un dossier RP cohérent (histoire, objectifs, code vestimentaire et hiérarchie).</p>
+          <ul>
+            <li><strong>Groupe de rue / Gang :</strong> 12 membres maximum en opération.</li>
+            <li><strong>Organisation criminelle :</strong> 15 membres maximum, orientation discrète et économique.</li>
+          </ul>
+        `
+      },
+
+      'trafics-braquages': {
+        category: 'Monde Illégal',
+        title: 'Trafics & Braquages',
+        description: 'Paliers de braquages, nombre de policiers requis et délais.',
+        keywords: 'braquage superette bijouterie banque drogue trafic',
+        render: () => `
+          <h2>Paliers de braquages</h2>
+          <ul>
+            <li><strong>Supérette (24/7) :</strong> Minimum 2 agents VCPD en service • 1 à 3 braqueurs.</li>
+            <li><strong>Bijouterie :</strong> Minimum 4 agents VCPD • 3 à 5 braqueurs.</li>
+            <li><strong>Banque Centrale :</strong> Minimum 6 agents VCPD • Dossier validé + 4 à 8 braqueurs.</li>
+          </ul>
+          ${callout('info', 'Astuce', 'La négociation avec le VCPD avant un assaut fait partie intégrante de la scène : laissez toujours une chance au dialogue.')}
+        `
+      },
+
+      'vehicules': {
+        category: 'Catalogue',
+        title: 'Concessionnaire & Véhicules',
+        description: 'Tableau filtrable des modèles populaires disponibles en concession.',
+        keywords: 'voiture moto prix vitesse coffre concessionnaire catalogue',
+        render: () => `
+          <h2>Catalogue des véhicules</h2>
+          <p>Filtrez par catégorie ci-dessous pour comparer les prix, vitesses maximales et capacités de coffre.</p>
+          <div id="vehicleFilterBar" class="flex flex-wrap gap-2 my-4"></div>
+          <div class="rounded-2xl border border-vcborder bg-vcpanel overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-vccard border-b border-vcborder text-xs uppercase tracking-wider text-vcmuted">
+                  <tr>
+                    <th class="px-5 py-3.5">Modèle</th>
+                    <th class="px-5 py-3.5">Catégorie</th>
+                    <th class="px-5 py-3.5">Prix</th>
+                    <th class="px-5 py-3.5">Vitesse max</th>
+                    <th class="px-5 py-3.5">Coffre</th>
+                  </tr>
+                </thead>
+                <tbody id="vehicleTableBody" class="divide-y divide-vcborder/70"></tbody>
+              </table>
+            </div>
+          </div>
+          ${callout('info', 'Note', 'Les vitesses affichées sont mesurées sur ligne droite plate sans amélioration moteur.')}
+        `,
+        onMount: () => renderVehicleTable('Toutes')
+      },
+
+      'immobilier': {
+        category: 'Catalogue',
+        title: 'Immobilier & Quartiers',
+        description: 'Découvrez les zones résidentielles, appartements et villas privées.',
+        keywords: 'maison villa appartement quartier agence immobiliere',
+        render: () => `
+          <h2>Secteurs résidentiels</h2>
+          <ul>
+            <li><strong>Baie Néon (Centre) :</strong> Appartements modernes avec parking souterrain sécurisé.</li>
+            <li><strong>Avenue des Palmiers :</strong> Résidences côtières idéales pour les amateurs de soleil et de plage.</li>
+            <li><strong>Collines Nord :</strong> Villas d’architecte avec piscine et vue panoramique sur toute la ville.</li>
+          </ul>
+          <p>Contactez un agent immobilier en jeu via l’application <strong>Pages Jaunes</strong> du téléphone (<code>F1</code>) pour visiter un bien.</p>
+        `
+      },
+
+      'touches-commandes': {
+        category: 'Guides & Touches',
+        title: 'Touches clavier & Commandes',
+        description: 'Référence complète des raccourcis clavier et commandes de chat RP.',
+        keywords: 'touche clavier commande /me /do /report f1 f2 f3 inventaire',
+        render: () => `
+          <h2>Raccourcis & Commandes</h2>
+          <p>Filtrez entre les touches clavier et les commandes de chat pour retrouver rapidement une action.</p>
+          <div id="keybindFilterBar" class="flex flex-wrap gap-2 my-4"></div>
+          <div class="rounded-2xl border border-vcborder bg-vcpanel overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-vccard border-b border-vcborder text-xs uppercase tracking-wider text-vcmuted">
+                  <tr>
+                    <th class="px-5 py-3.5">Touche / Commande</th>
+                    <th class="px-5 py-3.5">Type</th>
+                    <th class="px-5 py-3.5">Description</th>
+                  </tr>
+                </thead>
+                <tbody id="keybindTableBody" class="divide-y divide-vcborder/70"></tbody>
+              </table>
+            </div>
+          </div>
+        `,
+        onMount: () => renderKeybindTable('Toutes')
+      },
+
+      'faq': {
+        category: 'Guides & Touches',
+        title: 'FAQ & Support',
+        description: 'Réponses aux questions les plus fréquentes de la communauté.',
+        keywords: 'aide support bug question faq remboursement',
+        render: () => `
+          <h2>Questions fréquentes</h2>
+          ${accordion([
+            { q: 'J’ai perdu un objet suite à un bug, que faire ?', a: 'Ouvrez un ticket sur le Discord officiel dans la section Support en joignant une preuve vidéo (clip) ou une capture d’écran.' },
+            { q: 'Comment contacter un modérateur en jeu ?', a: 'Utilisez la commande <code>/report [raison claire]</code>. Évitez les messages vides comme « staff svp ».' },
+            { q: 'Puis-je jouer un deuxième personnage ?', a: 'Oui, tant que vos deux personnages n’interagissent jamais ensemble et ne partagent aucune information ou argent.' },
+            { q: 'Mon jeu plante à la connexion, une solution ?', a: 'Videz le cache de FiveM (dossier <code>FiveM Application Data/data/cache</code>) puis relancez le client.' }
+          ], 'faq-list')}
+        `
+      }
+    };
+
+    function quickCard(target, title, desc, grad) {
+      return `
+        <button onclick="navigate('${target}')" class="text-left group rounded-2xl border border-vcborder bg-gradient-to-br ${grad} bg-vcpanel p-5 vc-glow-hover transition cursor-pointer">
+          <div class="font-display font-bold text-lg text-white group-hover:text-vcpink transition mb-1.5 flex items-center justify-between">
+            <span>${title}</span>
+            <span class="text-vcpink group-hover:translate-x-1 transition">→</span>
+          </div>
+          <p class="text-sm text-vcmuted leading-relaxed">${desc}</p>
+        </button>`;
+    }
+
+    // Flat ordered list for Prev/Next buttons
+    const ORDERED_PAGE_IDS = CATEGORIES.flatMap(c => c.pages);
+
+    // =========================================================
+    // 5. DYNAMIC TABLES (VEHICLES & KEYBINDS)
+    // =========================================================
+    function renderVehicleTable(activeCat) {
+      const cats = ['Toutes', 'Sportives', 'Classiques', 'Berlines', 'SUV', 'Utilitaires', 'Motos'];
+      const bar = document.getElementById('vehicleFilterBar');
+      const body = document.getElementById('vehicleTableBody');
+      if (!bar || !body) return;
+
+      bar.innerHTML = cats.map(c => `
+        <button onclick="renderVehicleTable('${c}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+          c === activeCat
+            ? 'bg-gradient-to-r from-vcmagenta/30 to-vclavender/30 text-white border-vcmagenta/60'
+            : 'bg-vcpanel text-vcmuted border-vcborder hover:text-white'
+        }">${c}</button>
+      `).join('');
+
+      const rows = activeCat === 'Toutes' ? VEHICLES_DATA : VEHICLES_DATA.filter(v => v.cat === activeCat);
+      body.innerHTML = rows.map(v => `
+        <tr class="hover:bg-vccard/50 transition">
+          <td class="px-5 py-3.5 font-semibold text-white">${v.model}</td>
+          <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-vclavender/15 border border-vclavender/30 text-vcpink">${v.cat}</span></td>
+          <td class="px-5 py-3.5 font-semibold text-emerald-300">${v.price}</td>
+          <td class="px-5 py-3.5 text-vctext">${v.speed}</td>
+          <td class="px-5 py-3.5 text-vcmuted">${v.trunk}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderKeybindTable(activeType) {
+      const types = ['Toutes', 'Touche', 'Commande'];
+      const bar = document.getElementById('keybindFilterBar');
+      const body = document.getElementById('keybindTableBody');
+      if (!bar || !body) return;
+
+      bar.innerHTML = types.map(t => `
+        <button onclick="renderKeybindTable('${t}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+          t === activeType
+            ? 'bg-gradient-to-r from-vcmagenta/30 to-vclavender/30 text-white border-vcmagenta/60'
+            : 'bg-vcpanel text-vcmuted border-vcborder hover:text-white'
+        }">${t}</button>
+      `).join('');
+
+      const rows = activeType === 'Toutes' ? KEYBINDS_DATA : KEYBINDS_DATA.filter(k => k.type === activeType);
+      body.innerHTML = rows.map(k => `
+        <tr class="hover:bg-vccard/50 transition">
+          <td class="px-5 py-3.5"><code>${k.key}</code></td>
+          <td class="px-5 py-3.5 text-xs font-semibold text-vcpink">${k.type}</td>
+          <td class="px-5 py-3.5 text-vctext/90">${k.action}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================
+    // 6. SIDEBAR, BREADCRUMB, TOC & PAGE NAVIGATION
+    // =========================================================
+    let currentPageId = 'bienvenue';
+    const openCategories = new Set(CATEGORIES.map(c => c.id));
+
+    function toggleCategory(catId) {
+      if (openCategories.has(catId)) openCategories.delete(catId);
+      else openCategories.add(catId);
+      renderSidebar();
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById('sidebarNav');
+      nav.innerHTML = CATEGORIES.map(cat => {
+        const isOpen = openCategories.has(cat.id);
+        return `
+          <div class="mb-2">
+            <button onclick="toggleCategory('${cat.id}')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-vcpink/90 hover:bg-vccard/60 transition cursor-pointer">
+              <span class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-vcmagenta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${cat.icon}</svg>
+                ${cat.title}
+              </span>
+              <svg class="w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7"/></svg>
+            </button>
+            <div class="${isOpen ? 'mt-1 space-y-0.5 pl-2' : 'hidden'}">
+              ${cat.pages.map(pid => {
+                const p = PAGES[pid];
+                const active = pid === currentPageId;
+                return `
+                  <button onclick="navigate('${pid}'); closeMobileSidebar();" class="w-full text-left px-3 py-1.5 rounded-lg text-sm transition truncate cursor-pointer ${
+                    active
+                      ? 'bg-gradient-to-r from-vcmagenta/20 to-vcindigo/15 text-white border border-vcmagenta/35 font-semibold'
+                      : 'text-vcmuted hover:text-white hover:bg-vccard/50 border border-transparent'
+                  }">${p.title}</button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBreadcrumb(page) {
+      const bc = document.getElementById('breadcrumb');
+      bc.innerHTML = `
+        <button onclick="navigate('bienvenue')" class="hover:text-white transition cursor-pointer">VCity Wiki</button>
+        <span class="text-vcborder">/</span>
+        <span class="text-vcmuted">${page.category}</span>
+        <span class="text-vcborder">/</span>
+        <span class="text-vcpink font-semibold">${page.title}</span>
+      `;
+    }
+
+    function renderPrevNext() {
+      const idx = ORDERED_PAGE_IDS.indexOf(currentPageId);
+      const prevId = idx > 0 ? ORDERED_PAGE_IDS[idx - 1] : null;
+      const nextId = idx < ORDERED_PAGE_IDS.length - 1 ? ORDERED_PAGE_IDS[idx + 1] : null;
+      const container = document.getElementById('prevNextNav');
+
+      const prevHtml = prevId ? `
+        <button onclick="navigate('${prevId}')" class="text-left p-4 rounded-2xl border border-vcborder bg-vcpanel hover:border-vcmagenta/45 transition cursor-pointer">
+          <div class="text-[11px] uppercase tracking-wider text-vcmuted mb-1">← Page précédente</div>
+          <div class="font-display font-bold text-white">${PAGES[prevId].title}</div>
+        </button>` : '<div></div>';
+
+      const nextHtml = nextId ? `
+        <button onclick="navigate('${nextId}')" class="text-right p-4 rounded-2xl border border-vcborder bg-vcpanel hover:border-vcmagenta/45 transition cursor-pointer">
+          <div class="text-[11px] uppercase tracking-wider text-vcmuted mb-1">Page suivante →</div>
+          <div class="font-display font-bold text-white">${PAGES[nextId].title}</div>
+        </button>` : '<div></div>';
+
+      container.innerHTML = prevHtml + nextHtml;
+    }
+
+    function buildTOC() {
+      const toc = document.getElementById('tocNav');
+      const headings = document.querySelectorAll('#pageContent h2, #pageContent h3');
+      if (headings.length === 0) {
+        toc.innerHTML = '<div class="text-vcmuted/70 italic">Aucune sous-section</div>';
+        return;
+      }
+
+      toc.innerHTML = Array.from(headings).map((h, i) => {
+        if (!h.id) h.id = 'sec-' + i + '-' + h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const isH3 = h.tagName === 'H3';
+        return `
+          <a href="#${h.id}" class="block py-1 transition text-vcmuted hover:text-vcpink ${isH3 ? 'pl-3 text-[11px]' : 'font-medium'}">
+            ${h.textContent}
+          </a>`;
+      }).join('');
+    }
+
+    function navigate(pageId) {
+      const page = PAGES[pageId];
+      if (!page) return;
+      currentPageId = pageId;
+
+      const content = document.getElementById('pageContent');
+      content.classList.remove('page-enter');
+      void content.offsetWidth;
+      content.classList.add('page-enter');
+
+      const headerHtml = pageId === 'bienvenue' ? '' : `
+        <header class="mb-7">
+          <span class="text-xs font-bold uppercase tracking-[0.18em] text-vcpink">${page.category}</span>
+          <h1 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1.5 mb-2.5">${page.title}</h1>
+          <p class="text-vcmuted text-base leading-relaxed">${page.description}</p>
+        </header>
+      `;
+
+      content.innerHTML = `<div class="wiki-prose">${headerHtml}${page.render()}</div>`;
+      if (typeof page.onMount === 'function') page.onMount();
+
+      renderSidebar();
+      renderBreadcrumb(page);
+      renderPrevNext();
+      buildTOC();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================
+    // 7. QUICK SEARCH MODAL (CTRL + K)
+    // =========================================================
+    const searchModal = document.getElementById('searchModal');
+    const modalSearchInput = document.getElementById('modalSearchInput');
+    const modalSearchResults = document.getElementById('modalSearchResults');
+
+    function openSearchModal() {
+      searchModal.classList.remove('hidden');
+      modalSearchInput.value = '';
+      renderSearchResults('');
+      setTimeout(() => modalSearchInput.focus(), 50);
+    }
+
+    function closeSearchModal() {
+      searchModal.classList.add('hidden');
+    }
+
+    function renderSearchResults(query) {
+      const q = query.trim().toLowerCase();
+      const entries = Object.entries(PAGES).filter(([id, p]) => {
+        if (!q) return true;
+        return (
+          p.title.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          (p.keywords || '').toLowerCase().includes(q)
+        );
+      });
+
+      if (entries.length === 0) {
+        modalSearchResults.innerHTML = `<div class="p-6 text-center text-sm text-vcmuted">Aucun résultat pour « <strong class="text-white">${query}</strong> ».</div>`;
+        return;
+      }
+
+      modalSearchResults.innerHTML = entries.map(([id, p]) => `
+        <button onclick="navigate('${id}'); closeSearchModal();" class="w-full text-left px-4 py-3 rounded-xl hover:bg-vccard border border-transparent hover:border-vcborder transition cursor-pointer flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <div class="font-semibold text-sm text-white truncate">${p.title}</div>
+            <div class="text-xs text-vcmuted truncate">${p.description}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded-md bg-vcbg border border-vcborder text-[10px] font-semibold uppercase text-vcpink shrink-0">${p.category}</span>
+        </button>
+      `).join('');
+    }
+
+    modalSearchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
+    searchModal.addEventListener('click', (e) => { if (e.target === searchModal) closeSearchModal(); });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearchModal();
+      } else if (e.key === 'Escape' && !searchModal.classList.contains('hidden')) {
+        closeSearchModal();
+      }
+    });
+
+    // =========================================================
+    // 8. MOBILE SIDEBAR & TOAST
+    // =========================================================
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+
+    function openMobileSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', openMobileSidebar);
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileSidebar);
+    backdrop.addEventListener('click', closeMobileSidebar);
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-vcmagenta"></span><span>${msg}</span>`;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__vcToast);
+      window.__vcToast = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    // Boot initial page
+    navigate('bienvenue');
+  </script>
+</body>
+</html>
