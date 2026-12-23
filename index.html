@@ -18,10 +18,10 @@
             display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
           },
           colors: {
-            vcbg: '#140d21',
-            vcpanel: '#1b122c',
-            vccard: '#23173a',
-            vcborder: '#352454',
+            vcbg: '#120d1d',
+            vcpanel: '#181126',
+            vccard: '#221738',
+            vcborder: '#342352',
             vcpink: '#f5a9d0',
             vcmagenta: '#e879f9',
             vclavender: '#a855f7',
@@ -35,17 +35,17 @@
     };
   </script>
   <style>
-    /* Base atmosphere & scrollbars */
+    /* Ambiance générale & barres de défilement */
     html { scroll-behavior: smooth; }
     body {
-      background-color: #140d21;
+      background-color: #120d1d;
       color: #f8f4ff;
       background-image:
         radial-gradient(circle at 15% 0%, rgba(232, 121, 249, 0.08), transparent 40%),
         radial-gradient(circle at 85% 15%, rgba(79, 70, 229, 0.12), transparent 45%);
     }
 
-    /* Ultra-subtle synthwave scanlines */
+    /* Scanlines synthwave ultra subtiles */
     .scanlines {
       position: fixed;
       inset: 0;
@@ -61,8 +61,8 @@
     }
 
     ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: #140d21; }
-    ::-webkit-scrollbar-thumb { background: #352454; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: #120d1d; }
+    ::-webkit-scrollbar-thumb { background: #342352; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #a855f7; }
 
     .vc-gradient-text {
@@ -80,11 +80,11 @@
       box-shadow: 0 0 0 1px rgba(245, 169, 208, 0.4), 0 12px 30px -10px rgba(232, 121, 249, 0.28);
     }
 
-    /* Banner sunset + grid */
+    /* Bannière principale */
     .hero-synthwave {
       background:
         radial-gradient(circle at 80% 35%, rgba(245, 169, 208, 0.28) 0%, rgba(232, 121, 249, 0.14) 28%, rgba(139, 92, 246, 0.08) 52%, transparent 72%),
-        linear-gradient(135deg, #211338 0%, #1b122c 50%, #1e1640 100%);
+        linear-gradient(135deg, #211338 0%, #181126 50%, #1e1640 100%);
     }
 
     @keyframes fadeSlide {
@@ -93,7 +93,7 @@
     }
     .page-enter { animation: fadeSlide 0.22s ease-out forwards; }
 
-    /* Content typography */
+    /* Typographie des articles */
     .wiki-prose h2 {
       font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
@@ -102,7 +102,7 @@
       margin-top: 2.25rem;
       margin-bottom: 0.9rem;
       padding-bottom: 0.45rem;
-      border-bottom: 1px solid #352454;
+      border-bottom: 1px solid #342352;
       scroll-margin-top: 88px;
     }
     .wiki-prose h3 {
@@ -125,10 +125,9 @@
       padding-left: 1.4rem;
       margin-bottom: 1.1rem;
       color: #d8cceb;
-      space-y: 0.4rem;
     }
     .wiki-prose li {
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
       line-height: 1.65;
       font-size: 0.95rem;
     }
@@ -144,20 +143,19 @@
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-vcmagenta/30 selection:text-white overflow-x-hidden">
-  <!-- Subtle scanlines overlay -->
+  <!-- Effet scanlines subtil -->
   <div class="scanlines" aria-hidden="true"></div>
 
-  <!-- TOP HEADER BAR -->
+  <!-- EN-TÊTE (HEADER) -->
   <header class="sticky top-0 z-40 h-16 border-b border-vcborder/90 bg-vcpanel/85 backdrop-blur-xl">
     <div class="max-w-[1600px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
-      <!-- Left: Mobile toggle + Brand Logo -->
+      <!-- Gauche : Menu mobile + Logo VC -->
       <div class="flex items-center gap-3 shrink-0">
-        <button id="mobileMenuBtn" aria-label="Ouvrir le menu" class="lg:hidden p-2 rounded-xl border border-vcborder bg-vccard text-vcmuted hover:text-white hover:border-vcmagenta/50 transition">
+        <button id="mobileMenuBtn" aria-label="Ouvrir le menu" class="lg:hidden p-2 rounded-xl border border-vcborder bg-vccard text-vcmuted hover:text-white hover:border-vcmagenta/50 transition cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
 
         <button onclick="navigate('bienvenue')" class="flex items-center gap-3 group cursor-pointer">
-          <!-- Stylized VC SVG Logo inspired by Vice City image -->
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2a1945] to-[#1a1030] border border-vcborder group-hover:border-vcmagenta/60 flex items-center justify-center shadow-lg shadow-vclavender/20 transition">
             <svg viewBox="0 0 64 40" class="w-7 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -181,7 +179,7 @@
         </button>
       </div>
 
-      <!-- Center: Instant Search Trigger (Ctrl + K) -->
+      <!-- Centre : Recherche rapide (Ctrl + K) -->
       <div class="flex-1 max-w-md hidden sm:flex justify-center">
         <button onclick="openSearchModal()" class="w-full flex items-center justify-between gap-3 px-4 py-2 rounded-xl bg-vccard/80 border border-vcborder hover:border-vcmagenta/50 text-sm text-vcmuted hover:text-white transition cursor-pointer">
           <span class="flex items-center gap-2.5 truncate">
@@ -192,35 +190,35 @@
         </button>
       </div>
 
-      <!-- Right: Status Badge + Search Icon (mobile) + Discord Button -->
+      <!-- Droite : Recherche mobile + Badge + Lien Discord -->
       <div class="flex items-center gap-2.5 shrink-0">
-        <button onclick="openSearchModal()" aria-label="Rechercher" class="sm:hidden p-2 rounded-xl bg-vccard border border-vcborder text-vcpink">
+        <button onclick="openSearchModal()" aria-label="Rechercher" class="sm:hidden p-2 rounded-xl bg-vccard border border-vcborder text-vcpink cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35"/></svg>
         </button>
 
         <span class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-vccard border border-vcmagenta/30 text-vcpink">
           <span class="w-2 h-2 rounded-full bg-vcmagenta animate-pulse"></span>
-          Saison 2 • Ouvert
+          Serveur RP • Ouvert
         </span>
 
-        <button onclick="showToast('Lien d’invitation Discord : discord.gg/vcityrp (copié dans le presse-papiers)')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-vcmagenta via-vclavender to-vcindigo hover:opacity-95 text-white text-sm font-semibold shadow-lg shadow-vclavender/25 transition cursor-pointer">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
-          <span class="hidden sm:inline">Rejoindre Discord</span>
-        </button>
+        <a href="https://discord.gg/vcity" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-vcmagenta via-vclavender to-vcindigo hover:opacity-95 text-white text-sm font-semibold shadow-lg shadow-vclavender/25 transition">
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+          <span class="hidden sm:inline">discord.gg/vcity</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- MAIN 3-COLUMN DOCUMENTATION LAYOUT -->
+  <!-- MISE EN PAGE PRINCIPALE (3 COLONNES) -->
   <div class="max-w-[1600px] mx-auto flex min-h-[calc(100vh-4rem)] relative">
-    <!-- Mobile Sidebar Backdrop -->
+    <!-- Fond sombre mobile -->
     <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-40 lg:hidden"></div>
 
-    <!-- LEFT FIXED SIDEBAR -->
+    <!-- SIDEBAR GAUCHE -->
     <aside id="sidebar" class="fixed lg:sticky top-0 lg:top-16 left-0 z-50 lg:z-20 w-[280px] h-full lg:h-[calc(100vh-4rem)] bg-vcpanel/95 lg:bg-vcpanel/70 border-r border-vcborder overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
       <div class="lg:hidden flex items-center justify-between px-4 py-3.5 border-b border-vcborder">
         <span class="font-display font-bold text-white">Navigation VCity</span>
-        <button id="closeSidebarBtn" class="p-1.5 rounded-lg text-vcmuted hover:text-white hover:bg-vccard">
+        <button id="closeSidebarBtn" class="p-1.5 rounded-lg text-vcmuted hover:text-white hover:bg-vccard cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -228,30 +226,30 @@
       <nav id="sidebarNav" class="p-4 space-y-2 flex-1"></nav>
 
       <div class="p-4 border-t border-vcborder text-xs text-vcmuted flex items-center justify-between">
-        <span>VCity RP • Build 2.4</span>
+        <span>VCity Roleplay</span>
         <span class="text-vcpink font-semibold">FR</span>
       </div>
     </aside>
 
-    <!-- CENTER ARTICLE CONTENT -->
+    <!-- CONTENU CENTRAL -->
     <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-12 py-6 sm:py-8">
-      <!-- Breadcrumb -->
+      <!-- Fil d'ariane -->
       <nav id="breadcrumb" aria-label="Fil d'ariane" class="flex items-center flex-wrap gap-2 text-xs text-vcmuted mb-6"></nav>
 
-      <!-- Dynamic Page Container -->
+      <!-- Contenu dynamique de la page -->
       <article id="pageContent" class="max-w-4xl mx-auto page-enter"></article>
 
-      <!-- Previous / Next Page Navigation -->
+      <!-- Navigation Précédent / Suivant -->
       <div id="prevNextNav" class="max-w-4xl mx-auto mt-12 pt-6 border-t border-vcborder grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
 
-      <!-- Footer -->
+      <!-- Pied de page -->
       <footer class="max-w-4xl mx-auto mt-10 pt-6 border-t border-vcborder/60 text-xs text-vcmuted flex flex-col sm:flex-row items-center justify-between gap-2">
         <span>© 2026 <strong class="text-white">VCity Roleplay</strong> — Wiki officiel communautaire.</span>
-        <span>Serveur francophone • Ambiance Vice City Synthwave</span>
+        <span>Discord : <a href="https://discord.gg/vcity" target="_blank" rel="noopener noreferrer" class="text-vcpink hover:underline">discord.gg/vcity</a></span>
       </footer>
     </main>
 
-    <!-- RIGHT INTERACTIVE TABLE OF CONTENTS ("Sur cette page") -->
+    <!-- SOMMAIRE INTERACTIF À DROITE ("Sur cette page") -->
     <aside class="hidden xl:block w-64 shrink-0 sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto px-5 py-8 border-l border-vcborder/50">
       <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-vcpink mb-3 flex items-center gap-2">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h14"/></svg>
@@ -261,7 +259,7 @@
     </aside>
   </div>
 
-  <!-- QUICK SEARCH MODAL (CTRL + K) -->
+  <!-- MODALE DE RECHERCHE RAPIDE (CTRL + K) -->
   <div id="searchModal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/75 backdrop-blur-sm">
     <div class="w-full max-w-2xl rounded-2xl bg-vcpanel border border-vcborder shadow-2xl vc-glow overflow-hidden">
       <div class="flex items-center gap-3 px-4 py-3.5 border-b border-vcborder">
@@ -270,7 +268,7 @@
           id="modalSearchInput"
           type="text"
           autocomplete="off"
-          placeholder="Rechercher un guide, un métier, une règle, un véhicule..."
+          placeholder="Rechercher un guide, un règlement, le LSPD, le BCSO..."
           class="w-full bg-transparent text-white placeholder-vcmuted text-sm focus:outline-none"
         />
         <button onclick="closeSearchModal()" class="px-2 py-1 rounded-lg bg-vccard border border-vcborder text-[11px] text-vcmuted hover:text-white cursor-pointer">Échap</button>
@@ -283,19 +281,19 @@
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
+  <!-- NOTIFICATION TOAST -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-vcpanel border border-vcmagenta/40 text-sm text-white shadow-2xl vc-glow flex items-center gap-2.5"></div>
 
   <script>
     // =========================================================
-    // 1. SIDEBAR CATEGORIES & NAVIGATION TREE
+    // 1. CATÉGORIES DE LA SIDEBAR
     // =========================================================
     const CATEGORIES = [
       {
         id: 'demarrage',
         title: 'Démarrage',
         icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>`,
-        pages: ['bienvenue', 'connexion', 'reglement-general']
+        pages: ['bienvenue', 'connexion', 'reglement-ingame']
       },
       {
         id: 'vie-en-ville',
@@ -307,7 +305,7 @@
         id: 'services-publics',
         title: 'Services Publics',
         icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>`,
-        pages: ['police-vcpd', 'urgences-vcfd', 'gouvernement']
+        pages: ['police-lspd', 'police-bcso', 'urgences-ems', 'gouvernement']
       },
       {
         id: 'illegal',
@@ -330,36 +328,35 @@
     ];
 
     // =========================================================
-    // 2. VEHICLES & KEYBINDS DATA (FOR FILTERABLE TABLES)
+    // 2. DONNÉES DES TABLEAUX (SANS AUCUN PRIX NI CHIFFRE D'ARGENT)
     // =========================================================
     const VEHICLES_DATA = [
-      { model: 'VC Pulse GT', cat: 'Sportives', price: '195 000 $', speed: '328 km/h', trunk: '35 kg' },
-      { model: 'Sunset Coupe RS', cat: 'Sportives', price: '148 000 $', speed: '305 km/h', trunk: '30 kg' },
-      { model: 'Neon Drift X', cat: 'Sportives', price: '112 000 $', speed: '286 km/h', trunk: '40 kg' },
-      { model: 'Miami Classic 86', cat: 'Classiques', price: '68 000 $', speed: '235 km/h', trunk: '45 kg' },
-      { model: 'Boulevard Cruiser', cat: 'Berlines', price: '54 000 $', speed: '220 km/h', trunk: '65 kg' },
-      { model: 'Palm SUV Lux', cat: 'SUV', price: '89 000 $', speed: '215 km/h', trunk: '120 kg' },
-      { model: 'Cargo Express Van', cat: 'Utilitaires', price: '36 000 $', speed: '165 km/h', trunk: '240 kg' },
-      { model: 'Viper Moto R', cat: 'Motos', price: '42 500 $', speed: '292 km/h', trunk: '10 kg' }
+      { model: 'Sportives & Supercars', cat: 'Sportives', dispo: 'Concessionnaire & Tebex' },
+      { model: 'Coupés & Tuners', cat: 'Sportives', dispo: 'Concessionnaire & Tebex' },
+      { model: 'Classiques & Rétro', cat: 'Classiques', dispo: 'Concessionnaire en jeu' },
+      { model: 'Berlines & Citadines', cat: 'Berlines', dispo: 'Concessionnaire en jeu' },
+      { model: 'SUV & Tout-Terrain', cat: 'SUV', dispo: 'Concessionnaire & Tebex' },
+      { model: 'Utilitaires & Vans', cat: 'Utilitaires', dispo: 'Concessionnaire en jeu' },
+      { model: 'Motos & Quads', cat: 'Motos', dispo: 'Concessionnaire en jeu' }
     ];
 
     const KEYBINDS_DATA = [
       { key: 'F1', type: 'Touche', action: 'Ouvrir le téléphone portable' },
       { key: 'F2', type: 'Touche', action: 'Ouvrir l’inventaire personnel' },
       { key: 'F3', type: 'Touche', action: 'Menu d’animations & emotes' },
-      { key: 'F5', type: 'Touche', action: 'Menu personnel / Factures / Papiers' },
-      { key: 'G', type: 'Touche', action: 'Mettre / retirer la ceinture de sécurité' },
-      { key: 'U', type: 'Touche', action: 'Verrouiller / déverrouiller son véhicule' },
+      { key: 'F5', type: 'Touche', action: 'Menu personnel / Papiers / Factures' },
+      { key: 'G', type: 'Touche', action: 'Mettre ou retirer la ceinture de sécurité' },
+      { key: 'U', type: 'Touche', action: 'Verrouiller ou déverrouiller son véhicule' },
       { key: 'N', type: 'Touche', action: 'Parler à la radio (si équipée)' },
-      { key: 'ALT', type: 'Touche', action: 'Oeil / Interaction contextuelle (Third-Eye)' },
-      { key: '/me [action]', type: 'Commande', action: 'Décrire une action physique de votre personnage' },
+      { key: 'ALT', type: 'Touche', action: 'Interaction contextuelle (Oeil / Third-Eye)' },
+      { key: '/me [action]', type: 'Commande', action: 'Décrire une action physique de son personnage' },
       { key: '/do [contexte]', type: 'Commande', action: 'Décrire un élément visible ou une ambiance de scène' },
       { key: '/report [message]', type: 'Commande', action: 'Contacter un membre du staff en jeu' },
-      { key: '/ooc [message]', type: 'Commande', action: 'Message hors-RP de proximité (à utiliser rarement)' }
+      { key: '/ooc [message]', type: 'Commande', action: 'Message hors-RP de proximité (à éviter au maximum)' }
     ];
 
     // =========================================================
-    // 3. CALLOUT & ACCORDION HTML HELPERS
+    // 3. COMPOSANTS (ENCADRÉS & ACCORDÉONS)
     // =========================================================
     function callout(type, title, text) {
       const styles = {
@@ -417,34 +414,32 @@
     }
 
     // =========================================================
-    // 4. COMPLETE WIKI PAGES (100% FRENCH)
+    // 4. CONTENU COMPLET DES PAGES (SANS AUCUN PRIX)
     // =========================================================
     const PAGES = {
       'bienvenue': {
         category: 'Démarrage',
         title: 'Bienvenue sur VCity',
-        description: 'Votre guide complet pour vivre une expérience Roleplay inoubliable sous les néons de la baie.',
+        description: 'Le guide simple et complet pour bien commencer sur le serveur VCity Roleplay.',
         keywords: 'accueil synthwave vice city presentation debuter wiki',
         render: () => `
-          <!-- Synthwave Hero Banner with subtle palm SVG -->
           <div class="relative overflow-hidden rounded-3xl border border-vcborder hero-synthwave p-6 sm:p-10 mb-8 vc-glow">
-            <!-- Decorative Palm Silhouettes -->
-            <svg class="absolute -bottom-2 -right-4 w-56 sm:w-72 h-56 sm:h-72 text-[#140d21]/60 pointer-events-none select-none" viewBox="0 0 200 200" fill="currentColor">
+            <svg class="absolute -bottom-2 -right-4 w-56 sm:w-72 h-56 sm:h-72 text-[#120d1d]/65 pointer-events-none select-none" viewBox="0 0 200 200" fill="currentColor">
               <path d="M128 200 C128 150, 134 118, 146 84 C130 78, 110 82, 92 98 C108 72, 125 65, 144 70 C122 54, 102 52, 82 64 C104 42, 126 42, 148 56 C140 34, 128 20, 108 16 C134 14, 152 28, 158 54 C168 34, 184 24, 200 26 C182 36, 172 48, 166 64 C180 58, 192 60, 200 68 C184 68, 172 74, 162 84 C150 120, 146 154, 146 200 Z"/>
             </svg>
             <div class="relative z-10 max-w-2xl">
               <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-vcmagenta/15 border border-vcmagenta/35 text-vcpink mb-4">
-                Saison 2 • Miami / Synthwave RP
+                Vice City • Synthwave RP
               </span>
               <h1 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight mb-4">
                 Explorez l’univers de <span class="vc-gradient-text">VCity</span>
               </h1>
               <p class="text-vcmuted text-sm sm:text-base leading-relaxed mb-6">
-                Bienvenue sur la documentation officielle de VCity Roleplay. Retrouvez nos règles, métiers, services publics, catalogue de véhicules et guides de démarrage au même endroit.
+                Retrouvez ici tout ce qu’il faut savoir avant de jouer : le règlement In-Game expliqué simplement, le fonctionnement du LSPD et du BCSO, les métiers, ainsi que les touches utiles.
               </p>
               <div class="flex flex-wrap gap-3">
-                <button onclick="navigate('connexion')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-vcmagenta to-vcindigo hover:opacity-95 text-white text-sm font-semibold shadow-lg transition cursor-pointer">
-                  Commencer l’aventure
+                <button onclick="navigate('reglement-ingame')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-vcmagenta to-vcindigo hover:opacity-95 text-white text-sm font-semibold shadow-lg transition cursor-pointer">
+                  Lire le règlement In-Game
                 </button>
                 <button onclick="openSearchModal()" class="px-5 py-2.5 rounded-xl bg-vcpanel/90 border border-vcborder hover:border-vcpink/50 text-white text-sm font-semibold transition cursor-pointer">
                   Rechercher (Ctrl + K)
@@ -455,256 +450,279 @@
 
           <h2>Accès rapides</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-5">
-            ${quickCard('connexion', 'Débuter', 'Installation, FiveM, micro et premiers pas en ville.', 'from-vcpink/20 to-vcmagenta/10')}
-            ${quickCard('reglement-general', 'Règlement', 'Les règles essentielles pour un RP respectueux et immersif.', 'from-vclavender/20 to-vcindigo/15')}
-            ${quickCard('metiers-legaux', 'Métiers', 'Carrières légales, entreprises et évolution salariale.', 'from-indigo-500/20 to-vcviolet/15')}
-            ${quickCard('reglement-illegal', 'Illégal', 'Cadre des gangs, trafics nocturnes et braquages.', 'from-fuchsia-500/20 to-pink-500/10')}
+            ${quickCard('reglement-ingame', 'Règlement In-Game', 'Les règles de base simples à respecter en jeu.', 'from-vcpink/20 to-vcmagenta/10')}
+            ${quickCard('police-lspd', 'Police (LSPD)', 'La police de la ville et ses unités.', 'from-vclavender/20 to-vcindigo/15')}
+            ${quickCard('police-bcso', 'Police du Nord (BCSO)', 'La police du nord, ses unités et la limite des douanes.', 'from-indigo-500/20 to-vcviolet/15')}
+            ${quickCard('vehicules', 'Concessionnaire & Tebex', 'Informations sur les véhicules disponibles.', 'from-fuchsia-500/20 to-pink-500/10')}
           </div>
 
-          <h2>À propos de la Saison 2</h2>
-          <p>
-            Cette nouvelle saison met l’accent sur un équilibre économique réaliste, des interactions fluides entre les citoyens et les forces de l’ordre (VCPD), ainsi qu’une ambiance nocturne inspirée des avenues bordées de palmiers.
-          </p>
-          ${callout('info', 'Astuce', 'Utilisez le raccourci <code>Ctrl + K</code> n’importe où sur le site pour trouver instantanément une règle, une touche clavier ou le prix d’un véhicule.')}
+          ${callout('info', 'Astuce', 'Utilisez le raccourci <code>Ctrl + K</code> pour retrouver rapidement n’importe quelle page, règle ou touche du serveur.')}
         `
       },
 
       'connexion': {
         category: 'Démarrage',
         title: 'Connexion & Installation',
-        description: 'Comment rejoindre le serveur FiveM VCity en moins de 5 minutes.',
+        description: 'Comment rejoindre le serveur VCity facilement.',
         keywords: 'fivem discord micro installer rejoindre serveur',
         render: () => `
-          <h2>Prérequis techniques</h2>
-          <p>Pour jouer sur VCity dans les meilleures conditions, assurez-vous de disposer des éléments suivants :</p>
+          <h2>Ce qu’il vous faut</h2>
           <ul>
-            <li>Une copie légale de <strong>Grand Theft Auto V</strong> sur PC (Steam, Epic Games ou Rockstar Launcher).</li>
+            <li><strong>Grand Theft Auto V</strong> sur PC (version officielle).</li>
             <li>Le client <strong>FiveM</strong> installé et à jour.</li>
-            <li>Un microphone fonctionnel (obligatoire pour toutes les interactions RP).</li>
-            <li>L’application <strong>Discord</strong> ouverte en arrière-plan pour la synchronisation de votre rôle.</li>
+            <li>Un <strong>micro qui fonctionne</strong> (obligatoire pour parler en RP).</li>
+            <li><strong>Discord</strong> ouvert en arrière-plan.</li>
           </ul>
 
-          <h2>Étapes de connexion</h2>
+          <h2>Comment nous rejoindre</h2>
           <h3>1. Rejoindre le Discord</h3>
-          <p>Rendez-vous sur notre serveur Discord officiel afin de lire les annonces, récupérer l’adresse de connexion et valider votre accès si la whitelist est active.</p>
-          <h3>2. Lancer FiveM & se connecter</h3>
-          <p>Ouvrez FiveM, appuyez sur <code>F8</code> puis tapez <code>connect play.vcityrp.fr</code> ou recherchez <strong>VCity RP</strong> dans la liste des serveurs français.</p>
-          <h3>3. Créer votre personnage</h3>
-          <p>Choisissez un prénom et un nom réalistes (ex : <em>Lucas Moreau</em>, <em>Sofia Bennett</em>). Les noms humoristiques ou de célébrités sont refusés.</p>
-
-          ${callout('warn', 'Attention', 'Vérifiez que votre entrée micro et votre volume de sortie sont correctement configurés dans les paramètres <strong>Voice Chat</strong> de GTA V avant de quitter l’aéroport.')}
+          <p>Passez d’abord sur notre Discord officiel : <a href="https://discord.gg/vcity" target="_blank" rel="noopener noreferrer" class="text-vcpink hover:underline font-semibold">discord.gg/vcity</a> pour voir les annonces et le règlement.</p>
+          <h3>2. Se connecter via FiveM</h3>
+          <p>Ouvrez FiveM, recherchez <strong>VCity</strong> dans la liste des serveurs ou connectez-vous via le lien donné sur le Discord.</p>
+          <h3>3. Créer son personnage</h3>
+          <p>Choisissez un prénom et un nom réalistes. Les noms de personnages fictifs connus ou humoristiques ne sont pas acceptés.</p>
         `
       },
 
-      'reglement-general': {
+      'reglement-ingame': {
         category: 'Démarrage',
-        title: 'Règlement Général',
-        description: 'Le socle commun à respecter par tous les joueurs de VCity.',
-        keywords: 'regles fearrp metagaming powergaming freekill rp',
+        title: 'Règlement In-Game',
+        description: 'Les règles essentielles à respecter en jeu, expliquées simplement.',
+        keywords: 'reglement ingame regles rp fearrp metagaming powergaming painrp freekill rdm carkill vdm combat logging douanes zones',
         render: () => `
-          <h2>Principes fondamentaux</h2>
-          <p>Le Roleplay repose sur le fair-play, la cohérence et le plaisir partagé. Chaque décision prise par votre personnage doit avoir du sens dans l’univers de VCity.</p>
+          <h2>L’essentiel à savoir</h2>
+          <p>Sur VCity, le but est que tout le monde passe un bon moment. Votre personnage doit agir de façon logique et réaliste, comme dans la vraie vie.</p>
 
-          ${callout('important', 'Important', 'La méconnaissance du règlement ne constitue jamais une excuse valable en cas de sanction administrative.')}
+          ${callout('important', 'Règle d’or', 'Aucune excuse n’est acceptée si une règle n’est pas respectée. Prenez quelques minutes pour lire les points ci-dessous avant de jouer.')}
 
-          <h2>Définitions essentielles</h2>
+          <h2>Les règles RP de base</h2>
           ${accordion([
-            { q: 'FearRP (Réalisme de la peur)', a: 'Votre personnage craint pour sa vie. Si vous êtes tenu en joue par plusieurs individus armés en situation d’infériorité, vous devez coopérer de manière réaliste.' },
-            { q: 'PowerGaming', a: 'Interdiction d’imposer une action à un autre joueur sans lui laisser de réaction possible, ou d’abuser de la physique du jeu (ex : monter une falaise en sportive).' },
-            { q: 'MetaGaming', a: 'Toute utilisation d’informations obtenues hors-RP (Discord, streams, wiki) pour avantager votre personnage en jeu est strictement sanctionnée.' },
-            { q: 'NoRP / MassRP', a: 'Vous devez considérer la ville comme peuplée en permanence (caméras dans les commerces, témoins potentiels en centre-ville, police à proximité du commissariat).' },
-            { q: 'FreeKill & CarKill', a: 'Tuer un joueur ou l’écraser volontairement sans scène RP valable et préalable est strictement interdit.' }
-          ], 'regles-gen')}
+            { q: 'No-RP (Manque de réalisme)', a: 'Ne faites pas en jeu des choses impossibles ou absurdes dans la vraie vie (par exemple : sauter d’un immeuble pour fuir, ignorer un accident grave, ou provoquer la police gratuitement sans raison).' },
+            { q: 'MetaGaming', a: 'Il est interdit d’utiliser en jeu une information apprise hors-jeu (sur Discord, sur un live ou en message privé). Votre personnage ne sait que ce qu’il voit ou entend en jeu.' },
+            { q: 'PowerGaming', a: 'Interdiction de forcer une action sur un autre joueur sans lui laisser la possibilité de réagir, ou d’abuser des mécaniques du jeu (comme conduire une voiture de sport sur une montagne).' },
+            { q: 'FearRP (Avoir peur pour sa vie)', a: 'Si une arme est pointée sur vous et que vous n’avez aucun moyen de vous défendre, votre personnage a peur et doit coopérer. Ne sortez pas d’arme et ne partez pas en courant.' },
+            { q: 'PainRP (Ressentir la douleur)', a: 'Si votre personnage a un accident de voiture, prend un coup ou est blessé, vous devez jouer la douleur et ne pas repartir immédiatement comme si de rien n’était.' },
+            { q: 'FreeKill / RDM', a: 'Il est interdit de tuer ou de frapper un joueur sans une vraie raison et une scène RP claire avant.' },
+            { q: 'CarKill / VDM', a: 'Il est interdit d’écraser ou de foncer volontairement dans un joueur avec un véhicule pour gagner une scène.' },
+            { q: 'Combat Logging (Déconnexion en scène)', a: 'Il est interdit de quitter le jeu en pleine scène RP (arrestation, fusillade, braquage, accident) pour éviter les conséquences. Si vous avez un crash, prévenez immédiatement sur le Discord.' }
+          ], 'regles-ig')}
+
+          <h2>Douanes & Zones protégées</h2>
+          <ul>
+            <li><strong>Respect des douanes :</strong> La police du nord (BCSO) ne peut pas traverser les douanes vers le sud. Respectez aussi le contrôle lorsqu’il y a des barrages RP.</li>
+            <li><strong>Zones calmes (Safezones) :</strong> L’hôpital, les commissariats et le concessionnaire sont des lieux où les bagarres, vols et braquages gratuits sont interdits.</li>
+            <li><strong>Respect des autres joueurs :</strong> Aucune insulte hors-RP, propos haineux ou harcèlement ne sera toléré.</li>
+          </ul>
         `
       },
 
       'metiers-legaux': {
         category: 'Vie en ville',
         title: 'Métiers Légaux',
-        description: 'Débutez votre vie civile avec des emplois accessibles dès votre arrivée.',
-        keywords: 'jobs travail salaire debutant livreur pecheur mecano',
+        description: 'Les emplois disponibles en ville pour faire vivre votre personnage.',
+        keywords: 'jobs travail metier legal livreur mecano concessionnaire',
         render: () => `
-          <h2>Emplois intérimaires (sans candidature)</h2>
-          <p>Disponibles directement à l’Agence pour l’Emploi au centre-ville, ces métiers vous permettent de financer votre premier véhicule et votre logement :</p>
+          <h2>Métiers accessibles à tous</h2>
+          <p>Dès votre arrivée en ville, vous pouvez travailler dans des métiers simples sans dossier :</p>
           <ul>
-            <li><strong>Livreur Express :</strong> Tournées de colis entre le port et les commerces (~1 400 $ / trajet).</li>
-            <li><strong>Éboueur Municipal :</strong> Collecte en duo ou en solo dans les quartiers résidentiels (~1 100 $ / secteur).</li>
-            <li><strong>Pêcheur / Docker :</strong> Activité côtière calme avec revente directe au marché local.</li>
+            <li><strong>Livreur :</strong> Livrer des colis dans les différents commerces de la carte.</li>
+            <li><strong>Éboueur :</strong> Ramasser les poubelles dans les quartiers de la ville.</li>
+            <li><strong>Pêcheur / Ouvrier :</strong> Récolter et vendre des ressources en toute tranquillité.</li>
           </ul>
 
-          <h2>Métiers qualifiés</h2>
-          <p>Les postes de <strong>mécanicien</strong>, <strong>concessionnaire</strong> ou <strong>agent immobilier</strong> offrent des commissions avantageuses et une véritable progression hiérarchique.</p>
-          ${callout('info', 'Astuce', 'Privilégiez la collaboration avec d’autres joueurs : les interactions en équipe rapportent souvent des primes bonus sur VCity.')}
+          <h2>Métiers avec recrutement</h2>
+          <p>Vous pouvez aussi postuler auprès d’un patron en jeu pour devenir <strong>mécanicien</strong>, <strong>concessionnaire</strong>, <strong>employé de restaurant</strong> ou <strong>agent immobilier</strong>.</p>
+          ${callout('info', 'Bon à savoir', 'Les salaires et primes exacts ne sont pas affichés sur le wiki : ils sont visibles directement en jeu selon votre poste.')}
         `
       },
 
       'entreprises': {
         category: 'Vie en ville',
         title: 'Entreprises & Sociétés',
-        description: 'Comment créer, reprendre ou gérer une entreprise privée à Vcity.',
+        description: 'Comment reprendre ou gérer un commerce en ville.',
         keywords: 'patron societe garage bar club dossier',
         render: () => `
-          <h2>Reprendre une entreprise existante</h2>
-          <p>Les garages, clubs de nuit, concessions et restaurants peuvent être repris via un dossier déposé auprès du Gouvernement (onglet <code>#dossiers-entreprises</code> sur Discord).</p>
-          <h2>Obligations de gestion</h2>
+          <h2>Reprendre une entreprise</h2>
+          <p>Les garages, boîtes de nuit, restaurants et commerces peuvent être repris en présentant un projet simple sur le Discord officiel (<a href="https://discord.gg/vcity" target="_blank" rel="noopener noreferrer" class="text-vcpink hover:underline">discord.gg/vcity</a>).</p>
+          <h2>Règles de base pour les patrons</h2>
           <ul>
-            <li>Assurer une présence minimale régulière et recruter des employés actifs.</li>
-            <li>Tenir une comptabilité saine (factures via <code>F5</code>, versement des salaires).</li>
-            <li>Respecter la grille tarifaire maximale fixée pour les biens de première nécessité.</li>
+            <li>Rester actif et faire vivre l’entreprise avec des employés.</li>
+            <li>Respecter les clients et le règlement In-Game.</li>
+            <li>Tenir ses comptes à jour en jeu.</li>
           </ul>
-          ${callout('warn', 'Attention', 'Une entreprise inactive pendant plus de 14 jours sans justification préalable peut être remise en adjudication par la ville.')}
         `
       },
 
       'economie': {
         category: 'Vie en ville',
-        title: 'Économie & Salaires',
-        description: 'Comprendre le coût de la vie, les taxes et les tranches de revenus.',
-        keywords: 'argent banque salaire taxe impots dollar',
+        title: 'Économie du serveur',
+        description: 'Informations générales sur l’argent et les achats en jeu.',
+        keywords: 'economie argent tebex prix concessionnaire banque',
         render: () => `
-          <h2>Équilibre économique</h2>
-          <p>L’économie de VCity est conçue pour valoriser le temps de jeu et les scènes RP plutôt que le farming intensif. Un citoyen actif peut acheter son premier véhicule sportif après quelques jours d’activité régulière.</p>
-          <h2>Fourchettes de revenus</h2>
+          <h2>Les prix ne sont pas affichés ici</h2>
+          <p>Les prix des véhicules, des biens et des objets ne sont pas encore fixés ou détaillés sur le wiki.</p>
+          ${callout('info', 'Où voir les prix ?', 'Tous les tarifs sont consultables <strong>directement en jeu</strong> (au concessionnaire, en boutique ou via votre employeur) ainsi que sur le <strong>Tebex officiel du serveur</strong>.')}
+          <h2>Conseils simples</h2>
           <ul>
-            <li><strong>Intérim :</strong> 2 500 $ – 4 000 $ / heure.</li>
-            <li><strong>Entreprises privées :</strong> 3 500 $ – 6 500 $ / heure + primes.</li>
-            <li><strong>Services Publics (VCPD / VCFD) :</strong> 4 000 $ – 7 500 $ / heure selon le grade.</li>
+            <li>Pensez à déposer votre argent en banque régulièrement pour éviter de tout perdre lors d’un vol conforme au RP.</li>
+            <li>Favorisez les scènes RP entre joueurs : l’économie est là pour accompagner vos histoires, pas pour faire la course.</li>
           </ul>
-          ${callout('info', 'Astuce', 'Pensez à déposer vos liquidités en banque régulièrement : tout argent liquide sur vous peut être volé lors d’un braquage conforme au règlement.')}
         `
       },
 
       'permis-licences': {
         category: 'Vie en ville',
         title: 'Permis & Licences',
-        description: 'Auto-école, permis poids lourd, port d’armes légal (PPA).',
+        description: 'Permis de conduire et permis de port d’armes.',
         keywords: 'permis conduire auto ecole ppa arme licence',
         render: () => `
           <h2>Permis de conduire</h2>
-          <p>L’auto-école propose les examens <strong>Code + Pratique</strong> pour les catégories Moto (A), Voiture (B) et Poids Lourd (C). Un contrôle sans permis expose à une amende et à la mise en fourrière du véhicule.</p>
-          <h2>Permis de Port d’Armes (PPA)</h2>
-          <p>Délivré uniquement après visite médicale au VCFD et validation du casier judiciaire vierge par le VCPD. Le PPA autorise uniquement les armes de poing de catégorie civile.</p>
+          <p>Passez votre permis à l’auto-école en ville avant de conduire. En cas de contrôle par le <strong>LSPD</strong> ou le <strong>BCSO</strong> sans permis, votre véhicule peut être immobilisé.</p>
+          <h2>Permis de port d’armes</h2>
+          <p>La demande se fait auprès des forces de l’ordre et du service médical en jeu. Il faut avoir un casier judiciaire propre pour l’obtenir.</p>
         `
       },
 
-      'police-vcpd': {
+      'police-lspd': {
         category: 'Services Publics',
-        title: 'Police (VCPD)',
-        description: 'Organisation, recrutement et unités du Vice City Police Department.',
-        keywords: 'police vcpd flic commissariat recrutement swat',
+        title: 'Police (LSPD)',
+        description: 'La police municipale en charge du sud et de toute la ville.',
+        keywords: 'police lspd ville patrouilleur k9 swat traffic enqueteurs recrutement',
         render: () => `
-          <h2>Missions du VCPD</h2>
-          <p>Le <strong>VCPD</strong> veille à la sécurité des citoyens, gère les enquêtes criminelles, encadre la sécurité routière et intervient lors des braquages ou prises d’otages.</p>
+          <h2>Rôle du LSPD</h2>
+          <p>Le <strong>LSPD</strong> assure la sécurité dans toute la ville (secteur sud). Les agents interviennent sur les accidents, les contrôles routiers, les appels citoyens et les scènes criminelles.</p>
+
           <h2>Divisions disponibles</h2>
+          <p>L’organisation du LSPD est simple et facile à comprendre :</p>
           <ul>
-            <li><strong>Patrouille Générale :</strong> Cœur du service, interventions urbaines et contrôles.</li>
-            <li><strong>Unité Rapide (Interceptor) :</strong> Poursuites autoroutières et infractions routières graves.</li>
-            <li><strong>CID (Enquêtes) :</strong> Filatures, dossiers judiciaires et démantèlement de réseaux.</li>
+            <li><strong>Patrouilleur :</strong> Le cœur de la police. Patrouilles quotidiennes, contrôles et aide aux citoyens.</li>
+            <li><strong>Unité K9 :</strong> Brigade canine spécialisée dans la recherche et le soutien en intervention.</li>
+            <li><strong>SWAT :</strong> Unité d’intervention tactique pour les situations dangereuses (braquages armés, prises d’otages).</li>
+            <li><strong>Unité Routière (Traffic) :</strong> Sécurité sur la route, contrôle de vitesse et poursuites.</li>
+            <li><strong>Enquêteurs :</strong> Suivi des affaires, récolte d’indices et dossiers judiciaires.</li>
           </ul>
-          ${callout('important', 'Important', 'Les recrutements s’ouvrent chaque dimanche sur le Discord officiel. Un casier vierge est obligatoire.')}
+
+          ${callout('info', 'Recrutement', 'Pour rejoindre le LSPD, surveillez les annonces de recrutement sur <a href="https://discord.gg/vcity" target="_blank" rel="noopener noreferrer" class="text-vcpink hover:underline">discord.gg/vcity</a>.')}
         `
       },
 
-      'urgences-vcfd': {
+      'police-bcso': {
         category: 'Services Publics',
-        title: 'Urgences & Hôpital (VCFD)',
-        description: 'Secours médicaux, ambulances, visites médicales et neutralité.',
-        keywords: 'ems hopital medecin vcfd urgence soin ambulance',
+        title: 'Police du Nord (BCSO)',
+        description: 'La police dédiée au nord de la carte, au-delà des douanes.',
+        keywords: 'police nord bcso douanes patrouilleur k9 sherif',
+        render: () => `
+          <h2>Zone d’intervention (Douanes)</h2>
+          <p>Le <strong>BCSO</strong> est la police du nord de la carte. Leur rôle est d’assurer le calme dans les campagnes, les routes du nord et les petites localités.</p>
+
+          ${callout('warn', 'Règle importante : Les Douanes', 'Le BCSO <strong>ne peut PAS traverser les douanes</strong>. Leur juridiction s’arrête strictement au nord de la douane. Le sud et la ville sont gérés uniquement par le LSPD.')}
+
+          <h2>Unités du BCSO</h2>
+          <p>Le BCSO fonctionne avec des unités très simples :</p>
+          <ul>
+            <li><strong>Patrouilleur :</strong> Patrouilles dans tout le secteur nord, contrôles et interventions.</li>
+            <li><strong>Unité K9 :</strong> Brigade canine pour les recherches et l’appui des patrouilleurs dans le nord.</li>
+          </ul>
+          <p>C’est tout ! Il n’y a pas d’autres unités au sein du BCSO.</p>
+        `
+      },
+
+      'urgences-ems': {
+        category: 'Services Publics',
+        title: 'Urgences & Hôpital (EMS/FD)',
+        description: 'Soins médicaux, ambulances et neutralité des secours.',
+        keywords: 'ems hopital medecin fd urgence soin ambulance',
         render: () => `
           <h2>Rôle des secours</h2>
-          <p>Les équipes du <strong>VCFD</strong> interviennent 24h/24 sur les accidents, malaises et blessures graves. Elles assurent également les certificats médicaux requis pour le PPA.</p>
-          <h2>Neutralité médicale</h2>
-          <p>Le personnel soignant reste strictement neutre entre les factions légales et illégales. Toute prise d’otage ou agression gratuite sur un médecin en service est sévèrement sanctionnée.</p>
+          <p>Les équipes médicales (<strong>EMS/FD</strong>) interviennent sur les accidents, les blessures et les urgences partout sur la carte.</p>
+          <h2>Neutralité</h2>
+          <p>Les médecins sont neutres : ils soignent tout le monde sans distinction. Il est interdit d’attaquer ou de kidnapper gratuitement un médecin en service.</p>
         `
       },
 
       'gouvernement': {
         category: 'Services Publics',
         title: 'Gouvernement & Justice',
-        description: 'Législation, avocats, procès et gestion de la métropole.',
+        description: 'Lois locales, avocats et fonctionnement de la justice.',
         keywords: 'maire juge avocat loi tribunal justice',
         render: () => `
-          <h2>Pouvoir exécutif & judiciaire</h2>
-          <p>Le Gouvernement vote les taxes municipales, gère les subventions des entreprises et supervise le Tribunal de VCity.</p>
-          <h2>Droit à un avocat</h2>
-          <p>Tout citoyen placé en garde à vue par le VCPD peut demander l’assistance d’un avocat avant tout interrogatoire formel ou jugement.</p>
+          <h2>Organisation</h2>
+          <p>Le Gouvernement gère la vie de la ville, les lois et le suivi des entreprises.</p>
+          <h2>Avocats</h2>
+          <p>Si vous êtes arrêté par le <strong>LSPD</strong> ou le <strong>BCSO</strong>, vous avez le droit de demander un avocat pour vous défendre en jeu.</p>
         `
       },
 
       'reglement-illegal': {
         category: 'Monde Illégal',
         title: 'Règlement Illégal',
-        description: 'Le cadre strict des scènes criminelles pour préserver le plaisir de tous.',
-        keywords: 'illegal braquage otage gang regles crime',
+        description: 'Des règles simples pour garder des scènes criminelles équilibrées et fun.',
+        keywords: 'illegal braquage otage gang regles crime fairplay',
         render: () => `
-          <h2>Esprit du RP Illégal</h2>
-          <p>L’illégal sur VCity doit raconter une histoire (tensions, négociations, filatures) et non se résumer à des fusillades répétées.</p>
-          ${callout('warn', 'Attention', 'Il est interdit de braquer un joueur dans un rayon de 100 mètres autour d’un point de spawn, de l’hôpital ou du commissariat.')}
-          <h2>Points clés</h2>
+          <h2>Esprit du RP illégal</h2>
+          <p>Le but de l’illégal est de créer de bonnes scènes (négociations, tensions, poursuites) et pas seulement de tirer à vue.</p>
+          ${callout('warn', 'Fair-play', 'Évitez les provocations gratuites devant les commissariats du LSPD ou du BCSO. Respectez toujours le FearRP et le PainRP.')}
           ${accordion([
-            { q: 'Prises d’otages', a: 'Un otage doit toujours être un joueur consentant au RP (pas un complice déguisé). Aucun montant abusif ne peut être exigé au VCPD.' },
-            { q: 'Respect du Fair-Play', a: 'Limitez la durée des poursuites et évitez les véhicules blindés non autorisés lors des petits braquages.' }
+            { q: 'Prises d’otages', a: 'L’otage doit être un vrai joueur et la scène doit rester réaliste et respectueuse.' },
+            { q: 'Fin de scène', a: 'Ne quittez jamais le jeu avant la fin complète de la scène RP (arrestation ou fuite).' }
           ], 'illegal-rules')}
         `
       },
 
       'gangs': {
         category: 'Monde Illégal',
-        title: 'Gangs & Organisations',
-        description: 'Effectifs autorisés, territoires et création de groupes officiels.',
-        keywords: 'gang mafia cartel organisation territoire',
+        title: 'Gangs & Groupes',
+        description: 'Créer ou rejoindre un groupe illégal en ville.',
+        keywords: 'gang mafia cartel groupe organisation quartier',
         render: () => `
-          <h2>Créer une organisation</h2>
-          <p>Tout groupe souhaitant contrôler un quartier ou un trafic doit présenter un dossier RP cohérent (histoire, objectifs, code vestimentaire et hiérarchie).</p>
-          <ul>
-            <li><strong>Groupe de rue / Gang :</strong> 12 membres maximum en opération.</li>
-            <li><strong>Organisation criminelle :</strong> 15 membres maximum, orientation discrète et économique.</li>
-          </ul>
+          <h2>Créer un groupe</h2>
+          <p>Tout groupe ou gang doit rester cohérent avec son histoire et ses tenues. Présentez votre projet simplement sur le Discord (<a href="https://discord.gg/vcity" target="_blank" rel="noopener noreferrer" class="text-vcpink hover:underline">discord.gg/vcity</a>).</p>
+          <p>Les conflits entre groupes doivent être basés sur de vraies raisons RP et non sur du tir gratuit.</p>
         `
       },
 
       'trafics-braquages': {
         category: 'Monde Illégal',
         title: 'Trafics & Braquages',
-        description: 'Paliers de braquages, nombre de policiers requis et délais.',
+        description: 'Bonnes pratiques pour les braquages et activités illégales.',
         keywords: 'braquage superette bijouterie banque drogue trafic',
         render: () => `
-          <h2>Paliers de braquages</h2>
+          <h2>Déroulement d’un braquage</h2>
           <ul>
-            <li><strong>Supérette (24/7) :</strong> Minimum 2 agents VCPD en service • 1 à 3 braqueurs.</li>
-            <li><strong>Bijouterie :</strong> Minimum 4 agents VCPD • 3 à 5 braqueurs.</li>
-            <li><strong>Banque Centrale :</strong> Minimum 6 agents VCPD • Dossier validé + 4 à 8 braqueurs.</li>
+            <li>Attendez l’arrivée des forces de l’ordre (LSPD en ville, BCSO au nord) pour négocier avant de fuir ou de tirer.</li>
+            <li>Restez fair-play dans le choix des véhicules et des cachettes.</li>
+            <li>Aucun montant de butin ni chiffre n’est affiché sur le wiki : tout se découvre directement en jeu.</li>
           </ul>
-          ${callout('info', 'Astuce', 'La négociation avec le VCPD avant un assaut fait partie intégrante de la scène : laissez toujours une chance au dialogue.')}
         `
       },
 
       'vehicules': {
         category: 'Catalogue',
         title: 'Concessionnaire & Véhicules',
-        description: 'Tableau filtrable des modèles populaires disponibles en concession.',
-        keywords: 'voiture moto prix vitesse coffre concessionnaire catalogue',
+        description: 'Informations sur les catégories de véhicules disponibles en jeu.',
+        keywords: 'voiture moto concessionnaire tebex prix catalogue',
         render: () => `
-          <h2>Catalogue des véhicules</h2>
-          <p>Filtrez par catégorie ci-dessous pour comparer les prix, vitesses maximales et capacités de coffre.</p>
+          <h2>Où voir les prix ?</h2>
+          <p>Nous n’affichons aucun prix sur le wiki car les tarifs ne sont pas encore fixés ici.</p>
+          ${callout('important', 'Prix des véhicules', 'Les prix sont consultables <strong>directement en jeu au concessionnaire</strong> ou sur le <strong>Tebex officiel du serveur</strong>.')}
+
+          <h2>Catégories disponibles</h2>
+          <p>Filtrez par type ci-dessous pour voir où trouver chaque catégorie :</p>
           <div id="vehicleFilterBar" class="flex flex-wrap gap-2 my-4"></div>
           <div class="rounded-2xl border border-vcborder bg-vcpanel overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left text-sm">
                 <thead class="bg-vccard border-b border-vcborder text-xs uppercase tracking-wider text-vcmuted">
                   <tr>
-                    <th class="px-5 py-3.5">Modèle</th>
+                    <th class="px-5 py-3.5">Type de véhicule</th>
                     <th class="px-5 py-3.5">Catégorie</th>
-                    <th class="px-5 py-3.5">Prix</th>
-                    <th class="px-5 py-3.5">Vitesse max</th>
-                    <th class="px-5 py-3.5">Coffre</th>
+                    <th class="px-5 py-3.5">Où consulter les prix</th>
                   </tr>
                 </thead>
                 <tbody id="vehicleTableBody" class="divide-y divide-vcborder/70"></tbody>
               </table>
             </div>
           </div>
-          ${callout('info', 'Note', 'Les vitesses affichées sont mesurées sur ligne droite plate sans amélioration moteur.')}
         `,
         onMount: () => renderVehicleTable('Toutes')
       },
@@ -712,23 +730,19 @@
       'immobilier': {
         category: 'Catalogue',
         title: 'Immobilier & Quartiers',
-        description: 'Découvrez les zones résidentielles, appartements et villas privées.',
+        description: 'Appartements et maisons disponibles en ville et au nord.',
         keywords: 'maison villa appartement quartier agence immobiliere',
         render: () => `
-          <h2>Secteurs résidentiels</h2>
-          <ul>
-            <li><strong>Baie Néon (Centre) :</strong> Appartements modernes avec parking souterrain sécurisé.</li>
-            <li><strong>Avenue des Palmiers :</strong> Résidences côtières idéales pour les amateurs de soleil et de plage.</li>
-            <li><strong>Collines Nord :</strong> Villas d’architecte avec piscine et vue panoramique sur toute la ville.</li>
-          </ul>
-          <p>Contactez un agent immobilier en jeu via l’application <strong>Pages Jaunes</strong> du téléphone (<code>F1</code>) pour visiter un bien.</p>
+          <h2>Trouver un logement</h2>
+          <p>Des logements sont disponibles aussi bien dans la ville (secteur LSPD) que dans le nord (secteur BCSO). Contactez un agent immobilier en jeu pour visiter et connaître les disponibilités.</p>
+          ${callout('info', 'À noter', 'Aucun prix immobilier n’est listé ici : renseignez-vous directement auprès d’un agent immobilier en jeu.')}
         `
       },
 
       'touches-commandes': {
         category: 'Guides & Touches',
         title: 'Touches clavier & Commandes',
-        description: 'Référence complète des raccourcis clavier et commandes de chat RP.',
+        description: 'Les raccourcis utiles et les commandes de chat en jeu.',
         keywords: 'touche clavier commande /me /do /report f1 f2 f3 inventaire',
         render: () => `
           <h2>Raccourcis & Commandes</h2>
@@ -755,15 +769,15 @@
       'faq': {
         category: 'Guides & Touches',
         title: 'FAQ & Support',
-        description: 'Réponses aux questions les plus fréquentes de la communauté.',
-        keywords: 'aide support bug question faq remboursement',
+        description: 'Réponses simples aux questions fréquentes.',
+        keywords: 'aide support bug question faq remboursement discord',
         render: () => `
           <h2>Questions fréquentes</h2>
           ${accordion([
-            { q: 'J’ai perdu un objet suite à un bug, que faire ?', a: 'Ouvrez un ticket sur le Discord officiel dans la section Support en joignant une preuve vidéo (clip) ou une capture d’écran.' },
-            { q: 'Comment contacter un modérateur en jeu ?', a: 'Utilisez la commande <code>/report [raison claire]</code>. Évitez les messages vides comme « staff svp ».' },
-            { q: 'Puis-je jouer un deuxième personnage ?', a: 'Oui, tant que vos deux personnages n’interagissent jamais ensemble et ne partagent aucune information ou argent.' },
-            { q: 'Mon jeu plante à la connexion, une solution ?', a: 'Videz le cache de FiveM (dossier <code>FiveM Application Data/data/cache</code>) puis relancez le client.' }
+            { q: 'Où trouver les prix des véhicules ?', a: 'Directement en jeu au concessionnaire ou sur le Tebex officiel du serveur.' },
+            { q: 'Le BCSO peut-il venir en ville ?', a: 'Non. Le BCSO est la police du nord et ne peut pas traverser les douanes.' },
+            { q: 'Comment contacter le staff en jeu ?', a: 'Utilisez la commande <code>/report [raison claire]</code> ou ouvrez un ticket sur <a href="https://discord.gg/vcity" target="_blank" rel="noopener noreferrer" class="text-vcpink hover:underline">discord.gg/vcity</a>.' },
+            { q: 'J’ai un bug ou une perte d’objet, que faire ?', a: 'Ouvrez un ticket sur le Discord avec une preuve vidéo (clip) ou une capture d’écran.' }
           ], 'faq-list')}
         `
       }
@@ -780,11 +794,10 @@
         </button>`;
     }
 
-    // Flat ordered list for Prev/Next buttons
     const ORDERED_PAGE_IDS = CATEGORIES.flatMap(c => c.pages);
 
     // =========================================================
-    // 5. DYNAMIC TABLES (VEHICLES & KEYBINDS)
+    // 5. TABLEAUX FILTRABLES
     // =========================================================
     function renderVehicleTable(activeCat) {
       const cats = ['Toutes', 'Sportives', 'Classiques', 'Berlines', 'SUV', 'Utilitaires', 'Motos'];
@@ -805,9 +818,7 @@
         <tr class="hover:bg-vccard/50 transition">
           <td class="px-5 py-3.5 font-semibold text-white">${v.model}</td>
           <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-vclavender/15 border border-vclavender/30 text-vcpink">${v.cat}</span></td>
-          <td class="px-5 py-3.5 font-semibold text-emerald-300">${v.price}</td>
-          <td class="px-5 py-3.5 text-vctext">${v.speed}</td>
-          <td class="px-5 py-3.5 text-vcmuted">${v.trunk}</td>
+          <td class="px-5 py-3.5 text-vctext/90">${v.dispo}</td>
         </tr>
       `).join('');
     }
@@ -837,7 +848,7 @@
     }
 
     // =========================================================
-    // 6. SIDEBAR, BREADCRUMB, TOC & PAGE NAVIGATION
+    // 6. SIDEBAR, FIL D'ARIANE, SOMMAIRE & NAVIGATION
     // =========================================================
     let currentPageId = 'bienvenue';
     const openCategories = new Set(CATEGORIES.map(c => c.id));
@@ -958,7 +969,7 @@
     }
 
     // =========================================================
-    // 7. QUICK SEARCH MODAL (CTRL + K)
+    // 7. RECHERCHE RAPIDE (CTRL + K)
     // =========================================================
     const searchModal = document.getElementById('searchModal');
     const modalSearchInput = document.getElementById('modalSearchInput');
@@ -1016,7 +1027,7 @@
     });
 
     // =========================================================
-    // 8. MOBILE SIDEBAR & TOAST
+    // 8. MENU MOBILE & TOAST
     // =========================================================
     const sidebar = document.getElementById('sidebar');
     const backdrop = document.getElementById('sidebarBackdrop');
@@ -1042,7 +1053,7 @@
       window.__vcToast = setTimeout(() => toast.classList.add('hidden'), 3200);
     }
 
-    // Boot initial page
+    // Lancement sur la page d'accueil
     navigate('bienvenue');
   </script>
 </body>
