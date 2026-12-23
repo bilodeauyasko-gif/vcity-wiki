@@ -1,938 +1,948 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VCity Wiki — Documentation Officielle RP</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            vcbg: '#120a21',
-            vccard: '#1b1035',
-            vcbright: '#241645',
-            vcborder: '#312059',
-            vcpink: '#f4a8d4',
-            vclavender: '#c084fc',
-            vcindigo: '#6366f1',
-            vctext: '#f5f2ff',
-            vcmuted: '#b0a2d1',
-          }
-        }
-      }
-    };
-  </script>
+  <title>VCity Wiki — Guide Officiel & Règlement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
+    :root {
+      --bg-0: #0d0718;
+      --bg-1: #130b24;
+      --bg-2: #1b1035;
+      --bg-3: #26164a;
+      --line: rgba(244, 168, 212, 0.16);
+      --line-strong: rgba(192, 132, 252, 0.36);
+      --text: #f7f2ff;
+      --muted: #b9a9d6;
+      --pink: #f4a8d4;
+      --violet: #c084fc;
+      --indigo: #6366f1;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #fb7185;
+      --grad: linear-gradient(135deg, #f4a8d4 0%, #c084fc 52%, #6366f1 100%);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
-      background-color: #120a21;
-      color: #f5f2ff;
-      background-image:
-        radial-gradient(circle at 18% 0%, rgba(244, 168, 212, 0.11), transparent 40%),
-        radial-gradient(circle at 85% 10%, rgba(99, 102, 241, 0.13), transparent 42%),
-        radial-gradient(circle at 50% 100%, rgba(192, 132, 252, 0.08), transparent 40%);
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(244, 168, 212, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.2), transparent 48%),
+        linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 55%, var(--bg-0) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 108px;
+      position: relative;
+      overflow-x: hidden;
     }
 
-    .vc-gradient-text {
-      background: linear-gradient(125deg, #f4a8d4 0%, #c084fc 52%, #6366f1 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+    /* Scanlines subtiles Vice City */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 1px,
+        transparent 1px,
+        transparent 4px
+      );
     }
 
-    .vc-gradient-bg {
-      background: linear-gradient(125deg, #f4a8d4 0%, #c084fc 52%, #6366f1 100%);
-    }
-
-    .vc-glass {
-      background: rgba(27, 16, 53, 0.65);
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
       backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(13, 7, 24, 0.82);
+      border-bottom: 1px solid var(--line);
     }
 
-    .vc-card {
-      background: rgba(27, 16, 53, 0.72);
-      backdrop-filter: blur(12px);
-      border: 1px solid #312059;
-      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .vc-card-hover:hover {
-      border-color: rgba(244, 168, 212, 0.45);
-      background: rgba(36, 22, 69, 0.85);
-      transform: translateY(-2px);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      letter-spacing: 0.4px;
     }
 
-    .dock-item-active {
-      background: linear-gradient(135deg, rgba(244, 168, 212, 0.2) 0%, rgba(192, 132, 252, 0.2) 100%);
-      color: #ffffff;
-      border: 1px solid rgba(244, 168, 212, 0.45);
-      box-shadow: 0 0 18px rgba(192, 132, 252, 0.25);
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--grad);
+      color: #120822;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 0 22px rgba(192, 132, 252, 0.35);
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
+    .search-box {
+      flex: 1 1 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 13px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 68px 9px 38px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(244, 168, 212, 0.16);
+    }
+
+    .kbd-hint {
+      position: absolute;
+      right: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: var(--bg-3);
+      border: 1px solid var(--line);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .discord-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #120822;
+      background: var(--grad);
+      white-space: nowrap;
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    .discord-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 18px;
+    }
+
+    .section-view { display: none; animation: fadeIn 0.22s ease; }
+    .section-view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .view-enter { animation: fadeUp 0.25s ease-out forwards; }
 
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: #120a21; }
-    ::-webkit-scrollbar-thumb { background: #312059; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #c084fc; }
+    .hero {
+      background: linear-gradient(145deg, rgba(38, 22, 74, 0.85), rgba(19, 11, 36, 0.92));
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(244, 168, 212, 0.14);
+      border: 1px solid rgba(244, 168, 212, 0.32);
+      color: var(--pink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+      line-height: 1.12;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .grad-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lead { color: var(--muted); font-size: 1rem; line-height: 1.6; max-width: 78ch; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+
+    .card {
+      background: rgba(27, 16, 53, 0.86);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 1.28rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .card h3 {
+      font-size: 1.04rem;
+      color: var(--pink);
+      margin-bottom: 6px;
+    }
+
+    .card p, .card li { color: var(--muted); line-height: 1.58; font-size: 0.95rem; }
+    .card ul { padding-left: 18px; display: grid; gap: 6px; margin-top: 6px; }
+
+    .callout {
+      border-left: 4px solid var(--violet);
+      background: rgba(192, 132, 252, 0.09);
+      padding: 14px 16px;
+      border-radius: 0 12px 12px 0;
+      margin: 12px 0;
+      color: var(--text);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .callout.ok { border-left-color: var(--ok); background: rgba(52, 211, 153, 0.09); }
+    .callout.warn { border-left-color: var(--warn); background: rgba(251, 191, 36, 0.09); }
+
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .subtab {
+      background: var(--bg-2);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .subtab.active {
+      background: var(--grad);
+      color: #120822;
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    .subpanel { display: none; }
+    .subpanel.active { display: block; }
+
+    /* Douanes interactives */
+    .border-switcher { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .border-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg-3);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .border-btn.active { border-color: var(--pink); box-shadow: 0 0 0 2px rgba(244, 168, 212, 0.2); }
+
+    /* Touches */
+    .keys-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .key-item {
+      background: var(--bg-3);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .key-cap {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: rgba(244, 168, 212, 0.16);
+      color: var(--pink);
+      border: 1px solid rgba(244, 168, 212, 0.35);
+      white-space: nowrap;
+    }
+
+    /* Tableau sanctions */
+    .sanction-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .sanction-toolbar input, .sanction-toolbar select {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .sanction-toolbar input { flex: 1 1 240px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(13, 7, 24, 0.72);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(244, 168, 212, 0.1);
+      font-size: 0.9rem;
+      vertical-align: top;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--bg-3);
+      color: var(--pink);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: rgba(192, 132, 252, 0.06); }
+
+    .badge-perma {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(251, 113, 133, 0.18);
+      color: var(--danger);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+    .badge-ban {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--warn);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    /* Quiz */
+    .quiz-q {
+      background: var(--bg-3);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .quiz-opts { display: grid; gap: 8px; margin-top: 10px; }
+    .quiz-opt {
+      text-align: left;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .quiz-opt.correct { border-color: var(--ok); background: rgba(52, 211, 153, 0.14); }
+    .quiz-opt.wrong { border-color: var(--danger); background: rgba(251, 113, 133, 0.14); }
+
+    footer.credit {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 12px;
+    }
+
+    /* Dock flottant en bas */
+    .bottom-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      gap: 4px;
+      padding: 7px;
+      border-radius: 20px;
+      background: rgba(19, 11, 36, 0.88);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.55);
+      max-width: calc(100vw - 20px);
+      overflow-x: auto;
+    }
+
+    .dock-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .dock-btn i { font-size: 1rem; }
+
+    .dock-btn.active {
+      background: var(--grad);
+      color: #120822;
+      font-weight: 800;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-vcpink/30 selection:text-white overflow-x-hidden">
-
-  <!-- EN-TÊTE MINIMALISTE EN HAUT (Uniquement logo VC, recherche Ctrl+K et lien Discord) -->
-  <header class="sticky top-0 z-40 border-b border-white/5 bg-vcbg/75 backdrop-blur-xl">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <!-- Logo -->
-      <button onclick="navigate('accueil')" class="flex items-center gap-3 shrink-0 group cursor-pointer">
-        <div class="w-9 h-9 rounded-xl bg-vccard border border-vcborder group-hover:border-vcpink/60 flex items-center justify-center transition">
-          <svg viewBox="0 0 64 40" class="w-6 h-4" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="vcLogoGrad" x1="0" y1="0" x2="64" y2="40" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#f4a8d4"/>
-                <stop offset="50%" stop-color="#c084fc"/>
-                <stop offset="100%" stop-color="#6366f1"/>
-              </linearGradient>
-            </defs>
-            <path d="M5 7L17.5 31C18.8 33.4 22.3 33.4 23.6 31L36 7" stroke="url(#vcLogoGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M57 10H38.5C32.5 10 29 14 29 20C29 26 32.5 30 38.5 30H54" stroke="url(#vcLogoGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <span class="font-display font-bold text-lg text-white tracking-tight">VCity <span class="vc-gradient-text">Wiki</span></span>
-      </button>
-
-      <!-- Actions droite : Recherche rapide + Discord -->
-      <div class="flex items-center gap-2.5 shrink-0">
-        <button onclick="openSearch()" aria-label="Rechercher" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-vccard/80 border border-vcborder hover:border-vclavender/50 text-vcmuted hover:text-white text-xs font-medium transition cursor-pointer">
-          <i class="fa-solid fa-magnifying-glass text-vcpink"></i>
-          <span class="hidden sm:inline">Rechercher</span>
-          <kbd class="hidden md:inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold bg-vcbg border border-vcborder rounded text-vcmuted">Ctrl+K</kbd>
-        </button>
-
-        <a href="https://discord.gg/vcity" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl vc-gradient-bg hover:opacity-95 text-vcbg text-xs sm:text-sm font-bold transition shadow-lg shadow-vclavender/20">
-          <i class="fa-brands fa-discord text-sm"></i>
-          <span class="hidden sm:inline">discord.gg/vcity</span>
-        </a>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#accueil" data-nav="accueil">
+        <span class="brand-badge">VC</span>
+        <span>VCity Wiki</span>
+      </a>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="globalSearch" type="text" placeholder="Rechercher une règle, faction, sanction..." autocomplete="off" />
+        <span class="kbd-hint">Ctrl+K</span>
       </div>
+      <a class="discord-btn" href="https://discord.gg/vcity" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-discord"></i>
+        <span>discord.gg/vcity</span>
+      </a>
     </div>
   </header>
 
-  <!-- CONTENU PRINCIPAL (pb-28 pour que le dock flottant ne masque jamais rien) -->
-  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-28 sm:pt-10 sm:pb-32">
-    <div id="appView" class="view-enter"></div>
+  <main class="container">
+    <!-- ACCUEIL -->
+    <section id="view-accueil" class="section-view active">
+      <div class="hero">
+        <div class="pill"><i class="fa-solid fa-sparkles"></i> Guide Officiel VCity</div>
+        <h1>Bienvenue sur le <span class="grad-text">Wiki VCity</span></h1>
+        <p class="lead">
+          Retrouve ici l'organisation des services publics, le fonctionnement légal et illégal, les règlements RP,
+          le quiz d'entraînement et le barème complet des sanctions staff.
+        </p>
 
-    <!-- CRÉDIT DISCRET EN BAS DE PAGE (AU-DESSUS DU DOCK FLOTTANT) -->
-    <footer class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-vcmuted">
-      <div>VCity Wiki — Conçu et développé par <span class="text-white font-semibold">Yasko</span></div>
-      <a href="https://discord.gg/vcity" target="_blank" rel="noopener noreferrer" class="text-vcpink hover:underline font-medium">discord.gg/vcity</a>
+        <div class="border-switcher">
+          <button class="border-btn active" data-border="bcso">Nord — BCSO</button>
+          <button class="border-btn" data-border="douanes">Barrière des Douanes</button>
+          <button class="border-btn" data-border="lspd">Sud / Ville — LSPD</button>
+        </div>
+        <div id="borderInfo" class="callout">
+          <strong>BCSO (Police du Nord) :</strong> Juridiction limitée au nord des douanes. Interdiction de traverser les douanes. Unités : Patrouilleur et Unité K9.
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2><i class="fa-solid fa-coins" style="color:var(--pink)"></i> Économie & Tarifs</h2>
+          <p>
+            Nous n'avons <strong>aucun renseignement fixe</strong> sur l'économie ou les tarifs in-game à afficher ici.
+            Les prix, marges et accords commerciaux se construisent en jeu : à vous d'observer le marché, négocier et développer votre RP.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2><i class="fa-solid fa-gift" style="color:var(--violet)"></i> Starter Pack Illégal</h2>
+          <p>
+            Le Starter Pack illégal n'est <strong>pas payant via une boutique</strong>. Il est offert par la
+            <strong>Gestion Illégal</strong> aux nouveaux groupes illégaux validés afin de les aider à bien démarrer.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><i class="fa-solid fa-keyboard" style="color:var(--pink)"></i> Touches In-Game (Configurables)</h2>
+        <p>Les touches ci-dessous sont les raccourcis de base ; le reste suit les touches standard et tout reste modifiable dans <strong>Paramètres &gt; Configuration des touches</strong>.</p>
+        <div class="keys-grid">
+          <div class="key-item"><span>Téléphone / Boutique</span><span class="key-cap">F1</span></div>
+          <div class="key-item"><span>Menu personnel</span><span class="key-cap">F5</span></div>
+          <div class="key-item"><span>Menu entreprise légal</span><span class="key-cap">F6</span></div>
+          <div class="key-item"><span>Menu / Tablette illégal</span><span class="key-cap">F7</span></div>
+          <div class="key-item"><span>Menu staff</span><span class="key-cap">F10</span></div>
+          <div class="key-item"><span>NoClip</span><span class="key-cap">F11</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES PUBLICS -->
+    <section id="view-services" class="section-view">
+      <div class="hero">
+        <div class="pill"><i class="fa-solid fa-shield-halved"></i> Services Publics</div>
+        <h1>Forces de l'ordre, <span class="grad-text">EMS</span> & Institutions</h1>
+        <p class="lead">Répartition claire des compétences sur le territoire de VCity.</p>
+      </div>
+
+      <div class="subtabs" data-subtabs="services">
+        <button class="subtab active" data-sub="lspd">LSPD</button>
+        <button class="subtab" data-sub="bcso">BCSO (Nord)</button>
+        <button class="subtab" data-sub="ems">EMS</button>
+        <button class="subtab" data-sub="gouv">Gouvernement & Justice</button>
+      </div>
+
+      <div class="subpanel active" data-panel="services-lspd">
+        <div class="card">
+          <h2>LSPD — Police de la Ville</h2>
+          <ul>
+            <li><strong>Patrouilleur :</strong> rondes, contrôles, interventions de proximité.</li>
+            <li><strong>Unité K9 :</strong> détection, pistage, appui sur interventions sensibles.</li>
+            <li><strong>SWAT :</strong> prises d'otages, assauts à haut risque, sécurisation lourde.</li>
+            <li><strong>Unité Routière :</strong> sécurité des axes, excès, escortes.</li>
+            <li><strong>Enquêteurs :</strong> dossiers judiciaires, filatures, recoupements RP.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subpanel" data-panel="services-bcso">
+        <div class="card">
+          <h2>BCSO — Police du Nord</h2>
+          <div class="callout warn">Règle stricte : le BCSO <strong>ne peut pas traverser les douanes</strong> vers le sud sans autorisation RP/staff exceptionnelle.</div>
+          <ul>
+            <li><strong>Patrouilleur :</strong> surveillance des routes, zones rurales et hameaux du Nord.</li>
+            <li><strong>Unité K9 :</strong> soutien cynophile sur le secteur Nord uniquement.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subpanel" data-panel="services-ems">
+        <div class="card">
+          <h2>EMS — Secours & Hôpital</h2>
+          <p>Prise en charge médicale, transport sanitaire, soins en zone sécurisée et neutralité stricte lors des conflits armés.</p>
+        </div>
+      </div>
+
+      <div class="subpanel" data-panel="services-gouv">
+        <div class="card">
+          <h2>Gouvernement & Justice</h2>
+          <p>Élaboration des lois locales, licences d'exploitation, suivi fiscal des entreprises et audiences judiciaires.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÉGAL -->
+    <section id="view-legal" class="section-view">
+      <div class="hero">
+        <div class="pill"><i class="fa-solid fa-briefcase"></i> Légal & Entreprises</div>
+        <h1>Développement <span class="grad-text">Légal</span> & Gestion</h1>
+        <p class="lead">Entreprises, artisans, mécanos et commerces : structurez votre activité dans la durée.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2><i class="fa-solid fa-chart-line" style="color:var(--pink)"></i> Fonctionnement économique</h2>
+          <ul>
+            <li><strong>Chiffre d'affaires :</strong> à générer par l'activité réelle (prestations, ventes, contrats, partenariats).</li>
+            <li><strong>Salaires :</strong> rémunération cohérente des employés selon leur implication et leur poste.</li>
+            <li><strong>Taxes gouvernementales :</strong> reversement régulier des taxes prévues par l'administration.</li>
+            <li><strong>Outils :</strong> gestion d'entreprise accessible via le menu entreprise (<strong>F6</strong> par défaut).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2><i class="fa-solid fa-scale-balanced" style="color:var(--violet)"></i> Règlement Légal Développé</h2>
+          <ul>
+            <li><strong>Activité réelle obligatoire :</strong> pas de société fantôme uniquement créée pour détenir des véhicules ou coffres.</li>
+            <li><strong>Séparation des fonds :</strong> les fonds de l'entreprise ne sont pas un compte personnel illimité.</li>
+            <li><strong>Recrutement & hiérarchie :</strong> contrats RP clairs, période d'essai, interdiction du recrutement forcé ou abusif.</li>
+            <li><strong>Concurrence & conflits :</strong> guerre commerciale autorisée dans le cadre légal (pas de diffamation HRP ni sabotage no-RP).</li>
+            <li><strong>Véhicules de service :</strong> réservés aux missions professionnelles ; usage illégal sanctionnable par retrait/RP.</li>
+            <li><strong>Neutralité en fusillade :</strong> les employés (ex. Mécano) ne participent pas aux échanges de tirs sauf légitime défense documentée.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ILLÉGAL -->
+    <section id="view-illegal" class="section-view">
+      <div class="hero">
+        <div class="pill"><i class="fa-solid fa-mask"></i> Illégal & Factions</div>
+        <h1>Hiérarchie <span class="grad-text">Illégale</span></h1>
+        <p class="lead">Trois paliers distincts. Le <strong>Cartel</strong> représente le sommet le plus exigeant et le plus difficile à obtenir.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Gang</h3>
+          <p>Groupe de rue ancré sur un quartier. Petits trafics, rivalités locales, recrutement de proximité et montée en réputation.</p>
+        </div>
+        <div class="card">
+          <h3>2. Organisation</h3>
+          <p>Réseau structuré et discret. Couvertures légales, logistique avancée, opérations planifiées et influence régionale.</p>
+        </div>
+        <div class="card">
+          <h3>3. Cartel (Palier Suprême)</h3>
+          <p>Le plus gros palier du serveur. Accès très restreint, maîtrise des flux lourds, alliances stratégiques et exigences RP maximales.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><i class="fa-solid fa-box-open" style="color:var(--ok)"></i> Starter Pack Illégal (Gestion Illégal)</h2>
+        <div class="callout ok">
+          Remis <strong>gratuitement</strong> par la <strong>Gestion Illégal</strong> aux nouveaux groupes illégaux validés pour leur permettre de lancer leurs premières scènes dans de bonnes conditions.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><i class="fa-solid fa-skull-crossbones" style="color:var(--pink)"></i> Règlement Illégal Développé</h2>
+        <ul>
+          <li><strong>Validation & dossier :</strong> toute création de groupe passe par la Gestion Illégal (identité, codes, cohérence).</li>
+          <li><strong>Progression par mérite :</strong> passer de Gang à Organisation puis Cartel exige du RP suivi, pas uniquement des braquages.</li>
+          <li><strong>Proportionnalité & otages :</strong> négociations crédibles, demandes réalistes, respect du FearRP des deux côtés.</li>
+          <li><strong>Zones refuges & MassRP :</strong> interdiction de lancer des fusillades gratuites dans les zones à forte densité civile.</li>
+          <li><strong>Fair-play & regroupements :</strong> alliances temporaires encadrées ; éviter le zerg systématique sans contexte RP.</li>
+          <li><strong>Gestion via tablette :</strong> opérations et suivis d'équipe via le menu/tablette illégal (<strong>F7</strong> par défaut).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- RÈGLEMENT & SANCTIONS -->
+    <section id="view-reglement" class="section-view">
+      <div class="hero">
+        <div class="pill"><i class="fa-solid fa-gavel"></i> Règlement & Sanctions</div>
+        <h1>Cadre In-Game & <span class="grad-text">Salon Sanctions Staff</span></h1>
+        <p class="lead">Consulte les règles générales et le barème complet des sanctions (Hors Vacance vs En Vacance).</p>
+      </div>
+
+      <div class="card">
+        <h2><i class="fa-solid fa-book" style="color:var(--pink)"></i> Principes In-Game</h2>
+        <ul>
+          <li>Respect strict des autres joueurs et du staff en vocal comme à l'écrit.</li>
+          <li>Cohérence de vie (PainRP, FearRP, pas de retour en zone de conflit après mise hors combat).</li>
+          <li>Interdiction absolue de tricher, d'exploiter des bugs ou de ramener du hors-RP en scène.</li>
+          <li>Les menus staff (<strong>F10</strong>) et NoClip (<strong>F11</strong>) sont strictement réservés à la modération.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><i class="fa-solid fa-shield-virus" style="color:var(--violet)"></i> Salon Sanctions — Barème Staff</h2>
+        <div class="sanction-toolbar">
+          <input id="sanctionSearch" type="text" placeholder="Filtrer une cause (ex: Freekill, Cheat, Nobush, EMS...)" />
+          <select id="sanctionFilter">
+            <option value="all">Toutes les causes</option>
+            <option value="perma">Bannissement permanent</option>
+            <option value="ban">Bannissements temporaires</option>
+            <option value="wipe">Avec wipe / suppression</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:34%">Cause</th>
+                <th style="width:33%">Sanction Hors Vacance</th>
+                <th style="width:33%">Sanction en Vacance</th>
+              </tr>
+            </thead>
+            <tbody id="sanctionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ RP -->
+    <section id="view-quiz" class="section-view">
+      <div class="hero">
+        <div class="pill"><i class="fa-solid fa-graduation-cap"></i> Entraînement</div>
+        <h1>Quiz <span class="grad-text">RP VCity</span></h1>
+        <p class="lead">Vérifie tes réflexes avant de lancer tes premières scènes.</p>
+      </div>
+      <div class="card">
+        <div id="quizContainer"></div>
+        <div id="quizScore" class="callout" style="display:none;"></div>
+      </div>
+    </section>
+
+    <footer class="credit">
+      VCity Wiki — Conçu et développé par <strong>Yasko</strong> • <a href="https://discord.gg/vcity" style="color:var(--pink)" target="_blank" rel="noopener noreferrer">discord.gg/vcity</a>
     </footer>
   </main>
 
-  <!-- BARRE DE NAVIGATION FLOTTANTE EN BAS (BOTTOM DOCK GLASSMORPHISM) -->
-  <nav aria-label="Navigation principale" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[96vw]">
-    <div id="bottomDock" class="vc-glass rounded-2xl p-1.5 sm:p-2 flex items-center gap-1 sm:gap-1.5 shadow-2xl shadow-black/50"></div>
+  <!-- BARRE DE NAVIGATION FLOTTANTE EN BAS -->
+  <nav class="bottom-dock" aria-label="Navigation principale">
+    <button class="dock-btn active" data-nav="accueil"><i class="fa-solid fa-house"></i><span>Accueil</span></button>
+    <button class="dock-btn" data-nav="services"><i class="fa-solid fa-shield-halved"></i><span>Services</span></button>
+    <button class="dock-btn" data-nav="legal"><i class="fa-solid fa-briefcase"></i><span>Légal</span></button>
+    <button class="dock-btn" data-nav="illegal"><i class="fa-solid fa-mask"></i><span>Illégal</span></button>
+    <button class="dock-btn" data-nav="reglement"><i class="fa-solid fa-gavel"></i><span>Sanctions</span></button>
+    <button class="dock-btn" data-nav="quiz"><i class="fa-solid fa-circle-question"></i><span>Quiz RP</span></button>
   </nav>
 
-  <!-- MODALE DE RECHERCHE RAPIDE (Ctrl+K) -->
-  <div id="searchModal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/75 backdrop-blur-sm">
-    <div class="w-full max-w-xl rounded-2xl bg-vccard border border-vcborder shadow-2xl overflow-hidden">
-      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-vcborder">
-        <i class="fa-solid fa-magnifying-glass text-vcpink shrink-0"></i>
-        <input id="searchInput" type="text" autocomplete="off" placeholder="Rechercher (LSPD, BCSO, EMS, douanes, mécano, quiz...)" class="w-full bg-transparent text-white placeholder-vcmuted text-sm focus:outline-none" />
-        <button onclick="closeSearch()" class="px-2 py-1 rounded-lg bg-vcbg border border-vcborder text-[11px] text-vcmuted hover:text-white cursor-pointer">ESC</button>
-      </div>
-      <div id="searchResults" class="max-h-[55vh] overflow-y-auto p-2 space-y-1"></div>
-    </div>
-  </div>
-
   <script>
-    // =========================================================
-    // DONNÉES DU WIKI (Uniquement EMS, aucun prix, aucune touche fixe)
-    // =========================================================
-    const DOCK_ITEMS = [
-      { id: 'accueil', label: 'Accueil', icon: 'fa-solid fa-house' },
-      { id: 'services', label: 'Services', icon: 'fa-solid fa-shield-halved' },
-      { id: 'legal', label: 'Légal', icon: 'fa-solid fa-briefcase' },
-      { id: 'illegal', label: 'Illégal', icon: 'fa-solid fa-mask' },
-      { id: 'reglement', label: 'Règlement', icon: 'fa-solid fa-book' },
-      { id: 'quiz', label: 'Quiz RP', icon: 'fa-solid fa-circle-question' }
+    const SANCTIONS = [
+      ["Freekill", "Jail 1 heure + wipe de l’arme (arme utilisée)", "Jail 1 heure"],
+      ["Freekill en zone de MassRP", "Jail 1 heure + wipe de l’arme (arme utilisée)", "1 heure de jail + wipe de l’arme (arme utilisée)"],
+      ["Tentative de FreeKill", "30 minutes de jail", "30 minutes de jail"],
+      ["Arnaque arme ou argent", "Jail de 3 heures + wipe de l’arme ou de l’argent arnaqué", "Jail de 3 heures + wipe de l’arme ou de l’argent arnaqué"],
+      ["Conduite hrp ou carpit", "Jail 10 minutes + suppression du véhicule", "Jail 10 minutes + suppression du véhicule"],
+      ["Insulte staff", "1 heure de jail (voir + en fonction des insultes)", "1 heure de jail"],
+      ["No fear", "1 heure de jail", "30 minutes de jail"],
+      ["Free loot", "Wipe arme + 1 heure de jail", "Wipe arme + 1 heure de jail"],
+      ["Powergaming", "30 minutes de jail", "30 minutes de jail"],
+      ["MassRP", "10 minutes de jail", "10 minutes de jail"],
+      ["Double Vocal", "30 minutes de jail", "30 minutes de jail"],
+      ["Free Taze", "30 minutes de jail", "30 minutes de jail"],
+      ["Arme lourde sans sac", "Wipe de l’arme sorti", "1 heure de jail"],
+      ["Report en scène", "1 heure de jail", "30 minutes de jail"],
+      ["Usebug", "30 minutes de jail", "30 minutes de jail"],
+      ["Freekill sur EMS", "1 heure de jail + wipe de l’arme (arme utilisée)", "1 heure de jail + wipe de l’arme (arme utilisée)"],
+      ["Alt f4 sur scène ou en interadmin", "1 heure de jail", "1 heure de jail"],
+      ["Revengekill", "30 minutes de jail", "30 minutes de jail"],
+      ["Troll", "1 heure de jail", "1 heure de jail"],
+      ["Mysoginie", "1 heure de jail", "1 heure de jail"],
+      ["Cheat", "Bannissement permanent", "Bannissement permanent"],
+      ["Retour sur scène", "1 heure de jail", "30 minutes de jail"],
+      ["Retour Quartier/Zone Safe", "30 minutes de jail", "30 minutes de jail"],
+      ["Parle coma", "30 minutes de jail", "10 minutes de jail"],
+      ["Freekill en mass", "3 heures de jail + wipe de l’arme (arme utilisée)", "1 heure de jail + wipe de l’arme (arme utilisée)"],
+      ["Soundboard (non rp)", "1 heure de jail", "1 heure de jail"],
+      ["Freeshoot", "30 minutes de blacklist", "30 minutes de blacklist"],
+      ["Fausse tenue staff", "1 heure de jail", "1 heure de jail"],
+      ["Parler HRP", "30 minutes de jail", "30 minutes de jail"],
+      ["Freekill joueur en interadmin", "1 heure de jail + wipe de l’arme (arme utilisée)", "1 heure de jail + wipe de l’arme (arme utilisée)"],
+      ["Troll sur scène (en op ou événement)", "1 heure de jail", "1 heure de jail"],
+      ["Freekill sur scène (en op ou événement)", "3 heures de jail + wipe de l’arme (arme utilisée)", "3 heures de jail + wipe de l’arme (arme utilisée)"],
+      ["Trash (en fonction des propos)", "10 minutes de jail", "10 minutes de jail"],
+      ["Pub Tiktok", "3 heures de jail", "3 heures de jail"],
+      ["Nobush", "Bannissement de 3 jours", "Bannissement de 3 jours"],
+      ["Double RP", "3 heures de jail", "3 heures de jail"],
+      ["Racisme", "3 heures de jail", "3 heures de jail"]
     ];
 
-    const RULES = [
-      { title: 'No-RP', badge: 'Base', text: 'Votre personnage doit agir de façon logique et réaliste, comme dans la vraie vie. Évitez les comportements absurdes ou incohérents.' },
-      { title: 'MetaGaming', badge: 'Interdit', text: 'Il est interdit d’utiliser en jeu une information obtenue hors-jeu (Discord, stream, message privé). Votre personnage ne sait que ce qu’il vit en RP.' },
-      { title: 'PowerGaming', badge: 'Interdit', text: 'Ne forcez jamais une action sur un autre joueur sans lui laisser de réaction possible, et n’abusez pas des mécaniques du jeu.' },
-      { title: 'FearRP', badge: 'Essentiel', text: 'Si votre vie est directement menacée par une arme sans issue évidente, votre personnage doit avoir peur et coopérer.' },
-      { title: 'PainRP', badge: 'Essentiel', text: 'En cas d’accident, de chute ou de blessure, jouez la douleur de manière cohérente avant de reprendre vos activités.' },
-      { title: 'FreeKill (RDM)', badge: 'Interdit', text: 'Il est interdit de frapper ou de tuer un autre joueur sans raison RP valable et sans scène construite au préalable.' },
-      { title: 'CarKill (VDM)', badge: 'Interdit', text: 'Il est interdit d’écraser ou de percuter volontairement un joueur avec un véhicule pour prendre l’avantage.' },
-      { title: 'Combat Logging', badge: 'Interdit', text: 'Interdiction de se déconnecter volontairement pendant une scène en cours (arrestation, fusillade, accident, braquage). En cas de crash, prévenez sur discord.gg/vcity.' },
-      { title: 'Douanes & Zones protégées', badge: 'Carte', text: 'Le BCSO ne peut pas traverser les douanes vers le Sud (relais au LSPD). L’hôpital (EMS), les commissariats et le concessionnaire sont des zones calmes où les agressions gratuites sont interdites.' }
-    ];
-
-    const QUIZ_DATA = [
+    const QUIZ = [
       {
-        q: 'Que signifie le FearRP ?',
-        options: [
-          { text: 'Ressentir la peur pour sa vie et coopérer si on est menacé avec une arme.', ok: true, exp: 'Exact ! Votre personnage doit toujours tenir à sa vie.' },
-          { text: 'Courir ou attaquer même encerclé par des personnes armées.', ok: false, exp: 'Faux : cela va à l’encontre du FearRP.' }
-        ]
+        q: "Qui remet le Starter Pack illégal aux nouveaux groupes ?",
+        opts: ["La boutique payante", "La Gestion Illégal gratuitement", "Le LSPD"],
+        ans: 1
       },
       {
-        q: 'Est-ce que le MetaGaming est autorisé sur VCity ?',
-        options: [
-          { text: 'Non, on ne doit pas utiliser en jeu une info apprise hors-jeu (Discord, stream...).', ok: true, exp: 'Parfait ! Ce qui se passe hors-jeu reste hors-jeu.' },
-          { text: 'Oui, dès qu’on joue avec ses amis.', ok: false, exp: 'Faux : le MetaGaming est toujours interdit.' }
-        ]
+        q: "Quel est le palier le plus élevé dans la hiérarchie illégale ?",
+        opts: ["Gang", "Organisation", "Cartel"],
+        ans: 2
       },
       {
-        q: 'Le BCSO peut-il traverser les douanes vers le Sud (la ville) ?',
-        options: [
-          { text: 'Non, le BCSO reste au Nord et passe le relais au LSPD aux douanes.', ok: true, exp: 'Exact ! La frontière des douanes est stricte.' },
-          { text: 'Oui, librement à tout moment.', ok: false, exp: 'Faux : le BCSO n’a pas le droit de traverser les douanes vers le sud.' }
-        ]
+        q: "Le BCSO peut-il traverser les douanes vers le sud librement ?",
+        opts: ["Oui, en toute circonstance", "Non, sa juridiction est au nord des douanes", "Uniquement avec un véhicule civil"],
+        ans: 1
       },
       {
-        q: 'Où trouver les prix et renseignements sur l’économie du serveur ?',
-        options: [
-          { text: 'Aucun tarif fixe n’est affiché sur le wiki : c’est à vous de découvrir le marché et développer votre RP.', ok: true, exp: 'Exact ! Négociez et fixez vos prix directement en jeu.' },
-          { text: 'Dans une liste de prix fixe publiée sur le wiki.', ok: false, exp: 'Faux : aucun prix ni chiffre d’argent n’est publié ici.' }
-        ]
-      },
-      {
-        q: 'Quelle touche ouvre le menu de gestion d’entreprise légale ?',
-        options: [
-          { text: 'La touche F6 (et toutes les touches restent ajustables dans les paramètres).', ok: true, exp: 'Parfait ! F6 ouvre le menu entreprise légale.' },
-          { text: 'La touche F10 (qui est réservée au menu staff).', ok: false, exp: 'Faux : F10 est le menu staff, F6 est le menu entreprise légal.' }
-        ]
-      },
-      {
-        q: 'Quel est le rôle des EMS sur le serveur ?',
-        options: [
-          { text: 'Porter secours, réanimer, transporter à l’hôpital et soigner tous les joueurs.', ok: true, exp: 'Bravo ! Les EMS sont neutres et essentiels au RP.' },
-          { text: 'Faire des contrôles routiers et arrêter les suspects.', ok: false, exp: 'Faux : cela relève du LSPD ou du BCSO.' }
-        ]
+        q: "Quelle est la sanction prévue pour Cheat ?",
+        opts: ["30 minutes de jail", "Bannissement de 3 jours", "Bannissement permanent"],
+        ans: 2
       }
     ];
 
-    const SEARCH_INDEX = [
-      { tab: 'accueil', title: 'Accueil', desc: 'Présentation de VCity, économie libre, touches rapides et accès.' },
-      { tab: 'services', sub: 'lspd', title: 'LSPD — Ville / Sud', desc: 'Patrouilleur, Unité K9, SWAT, Unité Routière, Enquêteurs.' },
-      { tab: 'services', sub: 'bcso', title: 'BCSO — Police du Nord', desc: 'Ne peut pas traverser les douanes. Uniquement Patrouilleur et Unité K9.' },
-      { tab: 'services', sub: 'ems', title: 'EMS — Urgences & Hôpital', desc: 'Soins, réanimations, interventions sur le terrain et gestion médicale.' },
-      { tab: 'services', sub: 'gouv', title: 'Gouvernement & Justice', desc: 'Collecte des taxes des entreprises, lois, gestion des fonds publics et procès.' },
-      { tab: 'legal', title: 'Légal & Entreprises', desc: 'Chiffre d’affaires, paie des employés, taxes gouvernementales, menu F6.' },
-      { tab: 'illegal', title: 'Illégal & Paliers', desc: 'Gang, Organisation, Cartel (le plus gros palier) et Starter Packs.' },
-      { tab: 'reglement', title: 'Règlement & Touches IG', desc: 'Règles RP et touches F1, F5, F6, F7, F10, F11 (ajustables en paramètres).' },
-      { tab: 'quiz', title: 'Quiz RP', desc: 'Test interactif de 6 questions sur les bases du règlement.' }
-    ];
-
-    // =========================================================
-    // ÉTAT DE L'APPLICATION
-    // =========================================================
-    let activeTab = 'accueil';
-    let activeService = 'lspd';
-    let activeZone = 'douanes';
-    const openRules = { 0: true };
-    const quizAnswers = {};
-
-    // =========================================================
-    // BARRE FLOTTANTE EN BAS (BOTTOM DOCK)
-    // =========================================================
-    function renderBottomDock() {
-      const dock = document.getElementById('bottomDock');
-      dock.innerHTML = DOCK_ITEMS.map(item => {
-        const isActive = activeTab === item.id;
-        return `
-          <button onclick="navigate('${item.id}')" title="${item.label}" aria-label="${item.label}"
-            class="relative flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[10px] sm:text-xs font-semibold transition-all duration-200 cursor-pointer ${
-              isActive
-                ? 'dock-item-active'
-                : 'text-vcmuted hover:text-white hover:bg-white/5 border border-transparent'
-            }">
-            <i class="${item.icon} ${isActive ? 'text-vcpink' : 'text-vcmuted'} text-sm sm:text-xs"></i>
-            <span class="hidden sm:inline">${item.label}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function navigate(tabId, serviceSub) {
-      activeTab = tabId;
-      if (serviceSub) activeService = serviceSub;
-      renderBottomDock();
-      renderView();
+    function navigateTo(view) {
+      document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`view-${view}`) || document.getElementById('view-accueil');
+      target.classList.add('active');
+      document.querySelectorAll('.dock-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === view);
+      });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // =========================================================
-    // MODULE INTERACTIF JURIDICTION & DOUANES
-    // =========================================================
-    function getZoneDetails(zone) {
-      if (zone === 'bcso') {
-        return {
-          title: 'Nord — BCSO uniquement',
-          desc: 'Secteur réservé au <strong>BCSO</strong> (Patrouilleur et Unité K9 uniquement). Le BCSO ne peut pas traverser les douanes vers le Sud.'
-        };
-      }
-      if (zone === 'lspd') {
-        return {
-          title: 'Sud / Ville — LSPD uniquement',
-          desc: 'Secteur couvert par le <strong>LSPD</strong> (Patrouilleur, Unité K9, SWAT, Unité Routière et Enquêteurs).'
-        };
-      }
-      return {
-        title: 'Barrière des Douanes',
-        desc: 'Frontière stricte entre le Nord (<strong>BCSO</strong>) et le Sud / Ville (<strong>LSPD</strong>). En cas de poursuite vers le sud, le BCSO passe le relais au LSPD.'
-      };
-    }
-
-    function renderDouanesWidget() {
-      const details = getZoneDetails(activeZone);
-      const cls = (z) => z === activeZone
-        ? 'p-4 rounded-xl border border-vcpink bg-vcpink/10 text-white text-left cursor-pointer transition'
-        : 'p-4 rounded-xl border border-vcborder bg-vcbg/60 hover:border-vclavender/50 text-vcmuted hover:text-white text-left cursor-pointer transition';
-
-      return `
-        <section class="vc-card rounded-2xl p-5 sm:p-6">
-          <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
-            <h3 class="font-display font-bold text-white text-base"><i class="fa-solid fa-road-barrier text-vcpink mr-2"></i>Juridiction &amp; Douanes</h3>
-            <span class="text-xs text-vcmuted">Cliquez sur un secteur</span>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <button data-zone="bcso" onclick="selectZone('bcso')" class="${cls('bcso')}">
-              <div class="text-[11px] uppercase tracking-wider font-semibold text-vcpink">Nord</div>
-              <div class="font-display font-bold text-base text-white mt-0.5">BCSO uniquement</div>
-            </button>
-            <button data-zone="douanes" onclick="selectZone('douanes')" class="${cls('douanes')}">
-              <div class="text-[11px] uppercase tracking-wider font-semibold text-vclavender">Frontière</div>
-              <div class="font-display font-bold text-base text-white mt-0.5">Douanes</div>
-            </button>
-            <button data-zone="lspd" onclick="selectZone('lspd')" class="${cls('lspd')}">
-              <div class="text-[11px] uppercase tracking-wider font-semibold text-indigo-300">Sud / Ville</div>
-              <div class="font-display font-bold text-base text-white mt-0.5">LSPD uniquement</div>
-            </button>
-          </div>
-          <div id="zoneDetailBox" class="mt-4 p-4 rounded-xl bg-vcbg/70 border border-vcborder">
-            <div class="font-semibold text-sm text-white mb-1">${details.title}</div>
-            <p class="text-sm text-vcmuted leading-relaxed">${details.desc}</p>
-          </div>
-        </section>
-      `;
-    }
-
-    function selectZone(zone) {
-      activeZone = zone;
-      const details = getZoneDetails(zone);
-      const box = document.getElementById('zoneDetailBox');
-      if (box) {
-        box.innerHTML = `
-          <div class="font-semibold text-sm text-white mb-1">${details.title}</div>
-          <p class="text-sm text-vcmuted leading-relaxed">${details.desc}</p>
-        `;
-      }
-      document.querySelectorAll('[data-zone]').forEach(btn => {
-        const z = btn.getAttribute('data-zone');
-        btn.className = z === zone
-          ? 'p-4 rounded-xl border border-vcpink bg-vcpink/10 text-white text-left cursor-pointer transition'
-          : 'p-4 rounded-xl border border-vcborder bg-vcbg/60 hover:border-vclavender/50 text-vcmuted hover:text-white text-left cursor-pointer transition';
+    document.querySelectorAll('[data-nav]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateTo(el.dataset.nav);
       });
+    });
+
+    // Douanes switcher
+    const borderTexts = {
+      bcso: "<strong>BCSO (Police du Nord) :</strong> Juridiction limitée au nord des douanes. Interdiction de traverser les douanes. Unités : Patrouilleur et Unité K9.",
+      douanes: "<strong>Barrière des Douanes :</strong> Point de contrôle séparant le Nord (BCSO) et le Sud/Ville (LSPD).",
+      lspd: "<strong>LSPD (Police du Sud / Ville) :</strong> Patrouilleur, Unité K9, SWAT, Unité Routière et Enquêteurs."
+    };
+    document.querySelectorAll('.border-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.border-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('borderInfo').innerHTML = borderTexts[btn.dataset.border];
+      });
+    });
+
+    // Subtabs
+    document.querySelectorAll('.subtab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const group = tab.closest('[data-subtabs]').dataset.subtabs;
+        document.querySelectorAll(`[data-subtabs="${group}"] .subtab`).forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelectorAll(`[data-panel^="${group}-"]`).forEach(p => p.classList.remove('active'));
+        document.querySelector(`[data-panel="${group}-${tab.dataset.sub}"]`).classList.add('active');
+      });
+    });
+
+    // Sanctions render
+    const tbody = document.getElementById('sanctionsBody');
+    const sanctionSearch = document.getElementById('sanctionSearch');
+    const sanctionFilter = document.getElementById('sanctionFilter');
+
+    function formatSanctionCell(text) {
+      if (/permanent/i.test(text)) return `<span class="badge-perma">${text}</span>`;
+      if (/bannissement/i.test(text)) return `<span class="badge-ban">${text}</span>`;
+      return text;
     }
 
-    // =========================================================
-    // RENDU DES 6 SECTIONS
-    // =========================================================
-    function renderAccueil() {
-      return `
-        <div class="space-y-8">
-          <section class="text-center max-w-2xl mx-auto py-6 sm:py-10">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full vc-glass text-vcpink text-xs font-medium mb-5">
-              <span class="w-2 h-2 rounded-full bg-vcpink animate-pulse"></span>
-              Documentation officielle • Roleplay
-            </div>
-            <h1 class="font-display font-bold text-4xl sm:text-5xl text-white tracking-tight mb-4">
-              Bienvenue sur <span class="vc-gradient-text">VCity Wiki</span>
-            </h1>
-            <p class="text-vcmuted text-base sm:text-lg leading-relaxed mb-7">
-              Naviguez simplement grâce à la barre flottante en bas de votre écran pour explorer le règlement, les services publics, les métiers légaux, l’illégal et le quiz RP.
-            </p>
-            <div class="flex flex-wrap items-center justify-center gap-3">
-              <button onclick="navigate('reglement')" class="px-6 py-3 rounded-xl vc-gradient-bg text-vcbg font-bold text-sm hover:opacity-95 transition cursor-pointer shadow-lg shadow-vclavender/20">
-                <i class="fa-solid fa-book mr-2"></i>Lire le Règlement
-              </button>
-              <button onclick="navigate('quiz')" class="px-6 py-3 rounded-xl vc-glass hover:border-vclavender/60 text-white font-semibold text-sm transition cursor-pointer">
-                <i class="fa-solid fa-circle-question mr-2 text-vcpink"></i>Faire le Quiz RP
-              </button>
-            </div>
-          </section>
+    function renderSanctions() {
+      const q = sanctionSearch.value.trim().toLowerCase();
+      const mode = sanctionFilter.value;
+      const rows = SANCTIONS.filter(([cause, hors, vac]) => {
+        const hay = `${cause} ${hors} ${vac}`.toLowerCase();
+        if (q && !hay.includes(q)) return false;
+        if (mode === 'perma') return /permanent/i.test(`${hors} ${vac}`);
+        if (mode === 'ban') return /bannissement/i.test(`${hors} ${vac}`) && !/permanent/i.test(`${hors} ${vac}`);
+        if (mode === 'wipe') return /wipe|suppression/i.test(`${hors} ${vac}`);
+        return true;
+      });
 
-          <section>
-            <h2 class="font-display font-bold text-lg text-white mb-4">Accès rapides</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              ${[
-                { tab: 'services', sub: 'lspd', icon: 'fa-solid fa-shield-halved', title: 'LSPD', desc: 'Police de la Ville (Sud) et ses unités simples.' },
-                { tab: 'services', sub: 'bcso', icon: 'fa-solid fa-star', title: 'BCSO', desc: 'Police du Nord, limitée au nord des douanes.' },
-                { tab: 'services', sub: 'ems', icon: 'fa-solid fa-truck-medical', title: 'EMS', desc: 'Urgences & Hôpital : soins, réanimations et suivi médical.' },
-                { tab: 'legal', icon: 'fa-solid fa-briefcase', title: 'Légal & Entreprises', desc: 'Chiffre d’affaires, salaires, taxes au gouvernement et menu F6.' },
-                { tab: 'illegal', icon: 'fa-solid fa-mask', title: 'Illégal & Paliers', desc: 'Gang, Organisation, Cartel et Starter Packs.' },
-                { tab: 'quiz', icon: 'fa-solid fa-graduation-cap', title: 'Quiz RP', desc: '6 questions simples pour valider vos bases.' }
-              ].map(c => `
-                <button onclick="navigate('${c.tab}'${c.sub ? `, '${c.sub}'` : ''})" class="text-left vc-card vc-card-hover rounded-2xl p-5 cursor-pointer group">
-                  <div class="w-10 h-10 rounded-xl bg-vcbright border border-vcborder group-hover:border-vcpink/50 flex items-center justify-center text-vcpink mb-3 transition">
-                    <i class="${c.icon}"></i>
-                  </div>
-                  <div class="font-display font-bold text-white text-base mb-1">${c.title}</div>
-                  <p class="text-sm text-vcmuted leading-relaxed">${c.desc}</p>
-                </button>
-              `).join('')}
-            </div>
-          </section>
-
-          <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="vc-card rounded-2xl p-5 flex items-start gap-4">
-              <div class="w-10 h-10 rounded-xl bg-vcbright border border-vcborder flex items-center justify-center shrink-0 text-vcpink">
-                <i class="fa-solid fa-keyboard"></i>
-              </div>
-              <div>
-                <h3 class="font-display font-bold text-white text-base mb-2">Touches In-Game</h3>
-                <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs text-vcmuted mb-2">
-                  <div><kbd class="px-1.5 py-0.5 rounded bg-vcbg border border-vcborder text-white font-semibold">F1</kbd> Téléphone / Boutique</div>
-                  <div><kbd class="px-1.5 py-0.5 rounded bg-vcbg border border-vcborder text-white font-semibold">F5</kbd> Menu personnel</div>
-                  <div><kbd class="px-1.5 py-0.5 rounded bg-vcbg border border-vcborder text-white font-semibold">F6</kbd> Entreprise légal</div>
-                  <div><kbd class="px-1.5 py-0.5 rounded bg-vcbg border border-vcborder text-white font-semibold">F7</kbd> Tablette illégale</div>
-                  <div><kbd class="px-1.5 py-0.5 rounded bg-vcbg border border-vcborder text-white font-semibold">F10</kbd> Menu staff</div>
-                  <div><kbd class="px-1.5 py-0.5 rounded bg-vcbg border border-vcborder text-white font-semibold">F11</kbd> NoClip</div>
-                </div>
-                <p class="text-xs text-vcmuted leading-relaxed">
-                  Toutes les autres actions utilisent les touches de base. L’ensemble reste entièrement ajustable dans <strong class="text-white">Paramètres &gt; Configuration des touches</strong>.
-                </p>
-              </div>
-            </div>
-            <div class="vc-card rounded-2xl p-5 flex items-start gap-4 border-vcpink/30">
-              <div class="w-10 h-10 rounded-xl bg-vcbright border border-vcborder flex items-center justify-center shrink-0 text-vclavender">
-                <i class="fa-solid fa-scale-balanced"></i>
-              </div>
-              <div>
-                <h3 class="font-display font-bold text-white text-base mb-1.5">Économie &amp; Tarifs</h3>
-                <p class="text-sm text-vcmuted leading-relaxed">
-                  Nous n’avons aucun renseignement fixe sur l’économie et les tarifs du serveur in-game. C’est à vous de découvrir le marché, de négocier, de fixer vos prix et de développer votre propre jeu RP.
-                </p>
-              </div>
-            </div>
-          </section>
-        </div>
-      `;
+      tbody.innerHTML = rows.map(([cause, hors, vac]) => `
+        <tr>
+          <td><strong>${cause}</strong></td>
+          <td>${formatSanctionCell(hors)}</td>
+          <td>${formatSanctionCell(vac)}</td>
+        </tr>
+      `).join('') || `<tr><td colspan="3" style="color:var(--muted)">Aucune sanction trouvée.</td></tr>`;
     }
 
-    function renderServices() {
-      const subTabs = [
-        { id: 'lspd', label: 'LSPD (Ville / Sud)' },
-        { id: 'bcso', label: 'BCSO (Nord)' },
-        { id: 'ems', label: 'EMS' },
-        { id: 'gouv', label: 'Gouvernement & Justice' }
-      ];
+    sanctionSearch.addEventListener('input', renderSanctions);
+    sanctionFilter.addEventListener('change', renderSanctions);
+    renderSanctions();
 
-      let content = '';
-      if (activeService === 'lspd') {
-        content = `
-          <div class="space-y-5">
-            <div>
-              <h2 class="font-display font-bold text-2xl text-white mb-1">LSPD — Police de la Ville (Sud)</h2>
-              <p class="text-sm text-vcmuted">Assure la sécurité et le maintien de l’ordre dans la ville et tout le secteur Sud.</p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              ${[
-                { name: 'Patrouilleur', desc: 'Patrouilles quotidiennes, contrôles et interventions sur appel.' },
-                { name: 'Unité K9', desc: 'Brigade canine d’appui pour les recherches et détections.' },
-                { name: 'SWAT', desc: 'Unité tactique dédiée aux interventions à haut risque.' },
-                { name: 'Unité Routière', desc: 'Surveillance du trafic et gestion des grands axes.' },
-                { name: 'Enquêteurs', desc: 'Enquêtes, collecte de preuves et suivi des dossiers.' }
-              ].map(u => `
-                <div class="rounded-xl bg-vcbg/60 border border-vcborder p-4">
-                  <div class="font-display font-bold text-white mb-1">${u.name}</div>
-                  <p class="text-sm text-vcmuted">${u.desc}</p>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      } else if (activeService === 'bcso') {
-        content = `
-          <div class="space-y-5">
-            <div>
-              <h2 class="font-display font-bold text-2xl text-white mb-1">BCSO — Police du Nord</h2>
-              <p class="text-sm text-vcmuted">Protège le Nord de la carte. <strong class="text-vcpink">Le BCSO ne peut pas traverser les douanes vers le Sud.</strong></p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="rounded-xl bg-vcbg/60 border border-vcborder p-5">
-                <div class="font-display font-bold text-white mb-1">Patrouilleur</div>
-                <p class="text-sm text-vcmuted">Patrouilles, contrôles et interventions uniquement au nord des douanes.</p>
-              </div>
-              <div class="rounded-xl bg-vcbg/60 border border-vcborder p-5">
-                <div class="font-display font-bold text-white mb-1">Unité K9</div>
-                <p class="text-sm text-vcmuted">Brigade canine d’appui pour les recherches dans le secteur Nord.</p>
-              </div>
-            </div>
-            <p class="text-xs text-vcmuted">Le BCSO dispose uniquement de ces deux unités : Patrouilleur et Unité K9.</p>
-          </div>
-        `;
-      } else if (activeService === 'ems') {
-        content = `
-          <div class="space-y-5">
-            <div>
-              <h2 class="font-display font-bold text-2xl text-white mb-1">EMS — Urgences &amp; Hôpital</h2>
-              <p class="text-sm text-vcmuted">Service médical neutre qui intervient sur toute la carte (Nord et Sud).</p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div class="rounded-xl bg-vcbg/60 border border-vcborder p-5">
-                <div class="font-display font-bold text-white mb-1">Soins &amp; Réanimations</div>
-                <p class="text-sm text-vcmuted">Prise en charge des urgences vitales et réanimation rapide des citoyens blessés.</p>
-              </div>
-              <div class="rounded-xl bg-vcbg/60 border border-vcborder p-5">
-                <div class="font-display font-bold text-white mb-1">Interventions terrain</div>
-                <p class="text-sm text-vcmuted">Déploiement en ambulance ou secours sur les accidents, scènes graves et zones à risque.</p>
-              </div>
-              <div class="rounded-xl bg-vcbg/60 border border-vcborder p-5">
-                <div class="font-display font-bold text-white mb-1">Gestion médicale</div>
-                <p class="text-sm text-vcmuted">Hospitalisation, diagnostic et suivi de santé RP dans le respect du PainRP.</p>
-              </div>
-            </div>
-          </div>
-        `;
-      } else {
-        content = `
-          <div class="space-y-5">
-            <div>
-              <h2 class="font-display font-bold text-2xl text-white mb-1">Gouvernement &amp; Justice</h2>
-              <p class="text-sm text-vcmuted">Collecte des taxes des entreprises, lois, gestion des fonds publics et procès.</p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div class="rounded-xl bg-vcbg/60 border border-vcborder p-5">
-                <div class="font-display font-bold text-white mb-1">Taxes des entreprises</div>
-                <p class="text-sm text-vcmuted">Collecte des contributions légales pour financer les services publics (LSPD, BCSO, EMS).</p>
-              </div>
-              <div class="rounded-xl bg-vcbg/60 border border-vcborder p-5">
-                <div class="font-display font-bold text-white mb-1">Lois</div>
-                <p class="text-sm text-vcmuted">Rédaction, vote et mise à jour des textes encadrant la vie en ville.</p>
-              </div>
-              <div class="rounded-xl bg-vcbg/60 border border-vcborder p-5">
-                <div class="font-display font-bold text-white mb-1">Fonds publics</div>
-                <p class="text-sm text-vcmuted">Gestion transparente du budget destiné à la sécurité, aux secours et aux événements.</p>
-              </div>
-              <div class="rounded-xl bg-vcbg/60 border border-vcborder p-5">
-                <div class="font-display font-bold text-white mb-1">Procès &amp; Justice</div>
-                <p class="text-sm text-vcmuted">Audiences, défense par avocat et jugements basés sur des preuves RP.</p>
-              </div>
-            </div>
-          </div>
-        `;
+    // Recherche globale Ctrl+K
+    const globalSearch = document.getElementById('globalSearch');
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        globalSearch.focus();
       }
+    });
+    globalSearch.addEventListener('input', () => {
+      const v = globalSearch.value.trim().toLowerCase();
+      if (!v) return;
+      if (SANCTIONS.some(([c]) => c.toLowerCase().includes(v))) {
+        navigateTo('reglement');
+        sanctionSearch.value = globalSearch.value;
+        renderSanctions();
+      } else if (v.includes('bcso') || v.includes('lspd') || v.includes('ems') || v.includes('douane')) {
+        navigateTo('services');
+      } else if (v.includes('gang') || v.includes('cartel') || v.includes('starter') || v.includes('illégal') || v.includes('illegal')) {
+        navigateTo('illegal');
+      } else if (v.includes('taxe') || v.includes('légal') || v.includes('legal') || v.includes('entreprise')) {
+        navigateTo('legal');
+      }
+    });
 
-      return `
-        <div class="space-y-6">
-          <div>
-            <h1 class="font-display font-bold text-3xl text-white mb-2">Services Publics</h1>
-            <p class="text-vcmuted text-sm sm:text-base">Sélectionnez un service pour consulter ses missions et unités.</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            ${subTabs.map(st => `
-              <button onclick="setService('${st.id}')" class="px-4 py-2 rounded-xl text-sm font-medium border transition cursor-pointer ${
-                activeService === st.id
-                  ? 'vc-gradient-bg border-transparent text-vcbg font-bold'
-                  : 'vc-glass border-vcborder text-vcmuted hover:text-white'
-              }">${st.label}</button>
-            `).join('')}
-          </div>
-          <div class="vc-card rounded-2xl p-5 sm:p-6">${content}</div>
-          ${renderDouanesWidget()}
-        </div>
-      `;
-    }
-
-    function setService(sub) {
-      activeService = sub;
-      renderView();
-    }
-
-    function renderLegal() {
-      return `
-        <div class="space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <h1 class="font-display font-bold text-3xl text-white mb-2">Légal &amp; Métiers</h1>
-              <p class="text-vcmuted text-sm sm:text-base">Fonctionnement complet d’une entreprise légale sur VCity.</p>
-            </div>
-            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl vc-glass border border-vcborder text-xs text-white font-medium shrink-0">
-              <kbd class="px-1.5 py-0.5 rounded bg-vcbg border border-vcborder text-vcpink font-bold">F6</kbd> Menu entreprise légal
-            </div>
-          </div>
-
-          <div class="vc-card rounded-2xl p-5 sm:p-6 border-vcpink/30">
-            <h2 class="font-display font-bold text-lg text-white mb-1.5"><i class="fa-solid fa-scale-balanced text-vcpink mr-2"></i>Économie &amp; Tarifs libres</h2>
-            <p class="text-sm text-vcmuted leading-relaxed">
-              Nous n’avons aucun renseignement fixe sur l’économie et les tarifs du serveur in-game. C’est à vous de découvrir le marché, de négocier, de fixer vos prix et de développer votre propre jeu RP.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="vc-card rounded-2xl p-5">
-              <div class="w-9 h-9 rounded-xl bg-vcbright border border-vcborder flex items-center justify-center text-vcpink mb-3">
-                <i class="fa-solid fa-chart-line"></i>
-              </div>
-              <h3 class="font-display font-bold text-white text-base mb-1.5">Chiffre d’affaires à faire</h3>
-              <p class="text-sm text-vcmuted leading-relaxed">Développez votre clientèle, vendez vos services ou produits et faites tourner la trésorerie de votre société.</p>
-            </div>
-            <div class="vc-card rounded-2xl p-5">
-              <div class="w-9 h-9 rounded-xl bg-vcbright border border-vcborder flex items-center justify-center text-vclavender mb-3">
-                <i class="fa-solid fa-users-gear"></i>
-              </div>
-              <h3 class="font-display font-bold text-white text-base mb-1.5">Gestion des employés</h3>
-              <p class="text-sm text-vcmuted leading-relaxed">Recrutez, formez, attribuez des grades et payez les salaires de vos employés à partir des revenus de l’entreprise.</p>
-            </div>
-            <div class="vc-card rounded-2xl p-5">
-              <div class="w-9 h-9 rounded-xl bg-vcbright border border-vcborder flex items-center justify-center text-indigo-300 mb-3">
-                <i class="fa-solid fa-landmark"></i>
-              </div>
-              <h3 class="font-display font-bold text-white text-base mb-1.5">Taxes au gouvernement</h3>
-              <p class="text-sm text-vcmuted leading-relaxed">Reversez une part / des taxes au Gouvernement pour financer les services publics (LSPD, BCSO, EMS) et maintenir l’économie légale.</p>
-            </div>
-            <div class="vc-card rounded-2xl p-5">
-              <div class="w-9 h-9 rounded-xl bg-vcbright border border-vcborder flex items-center justify-center text-vcpink mb-3">
-                <i class="fa-solid fa-sliders"></i>
-              </div>
-              <h3 class="font-display font-bold text-white text-base mb-1.5">Menu de gestion F6</h3>
-              <p class="text-sm text-vcmuted leading-relaxed">Pilotez votre entreprise, vos factures, vos employés et vos interactions professionnelles directement via la touche <strong class="text-white">F6</strong>.</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="vc-card rounded-2xl p-6">
-              <h2 class="font-display font-bold text-xl text-white mb-2"><i class="fa-solid fa-wrench text-vcpink mr-2"></i>Mécano</h2>
-              <p class="text-sm text-vcmuted leading-relaxed">Réparations de véhicules, personnalisation esthétique, remorquage et dépannage sur route pour tous les citoyens.</p>
-            </div>
-            <div class="vc-card rounded-2xl p-6">
-              <h2 class="font-display font-bold text-xl text-white mb-2"><i class="fa-solid fa-car text-vclavender mr-2"></i>Concessionnaire</h2>
-              <p class="text-sm text-vcmuted leading-relaxed">Vente et conseil véhicules en jeu. Aucun prix fixe n’est publié ici : négociez et découvrez les tarifs directement sur le terrain.</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${[
-              { icon: 'fa-solid fa-taxi', name: 'Taxi / Transport', desc: 'Déplacement de citoyens partout sur la carte.' },
-              { icon: 'fa-solid fa-store', name: 'Commerces', desc: 'Vente et gestion de boutiques en ville ou au Nord.' },
-              { icon: 'fa-solid fa-bell-concierge', name: 'Services & Livraison', desc: 'Prestations locales, acheminement et approvisionnement.' }
-            ].map(m => `
-              <div class="vc-card rounded-2xl p-5">
-                <div class="font-display font-bold text-white mb-1"><i class="${m.icon} text-vcpink mr-2"></i>${m.name}</div>
-                <p class="text-sm text-vcmuted">${m.desc}</p>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderIllegal() {
-      return `
-        <div class="space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <h1 class="font-display font-bold text-3xl text-white mb-2">Illégal &amp; Factions</h1>
-              <p class="text-vcmuted text-sm sm:text-base">Trois paliers distincts encadrent la progression criminelle sur VCity.</p>
-            </div>
-            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl vc-glass border border-vcborder text-xs text-white font-medium shrink-0">
-              <kbd class="px-1.5 py-0.5 rounded bg-vcbg border border-vcborder text-vcpink font-bold">F7</kbd> Menu / Tablette illégal
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <!-- Palier 1 : Gang -->
-            <div class="vc-card rounded-2xl p-6 flex flex-col justify-between">
-              <div>
-                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-vcbright border border-vcborder text-[11px] font-semibold text-vcpink mb-3">
-                  Palier 1 — Début
-                </div>
-                <h2 class="font-display font-bold text-2xl text-white mb-2">Gang</h2>
-                <p class="text-sm text-vcmuted leading-relaxed mb-4">
-                  Le premier niveau de l’illégal, plus accessible pour démarrer en groupe et construire son identité sur le terrain.
-                </p>
-                <ul class="space-y-2 text-sm text-vcmuted list-disc list-inside">
-                  <li>Contrôle de quartier et présence de rue.</li>
-                  <li>Petits trafics et économie de proximité.</li>
-                  <li>Alliances et rivalités locales.</li>
-                </ul>
-              </div>
-              <div class="mt-5 pt-4 border-t border-vcborder text-xs text-vcmuted">
-                Idéal pour débuter dans l’illégal sur VCity.
-              </div>
-            </div>
-
-            <!-- Palier 2 : Organisation -->
-            <div class="vc-card rounded-2xl p-6 flex flex-col justify-between border-vclavender/40">
-              <div>
-                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-vcbright border border-vclavender/40 text-[11px] font-semibold text-vclavender mb-3">
-                  Palier 2 — Intermédiaire
-                </div>
-                <h2 class="font-display font-bold text-2xl text-white mb-2">Organisation</h2>
-                <p class="text-sm text-vcmuted leading-relaxed mb-4">
-                  Un réseau structuré opérant avec méthode et discrétion, bien au-dessus des petits groupes de rue.
-                </p>
-                <ul class="space-y-2 text-sm text-vcmuted list-disc list-inside">
-                  <li>Hiérarchie stricte et rôles bien définis.</li>
-                  <li>Activités discrètes et blanchiment.</li>
-                  <li>Trafic d’armes et coups coordonnés.</li>
-                </ul>
-              </div>
-              <div class="mt-5 pt-4 border-t border-vcborder text-xs text-vcmuted">
-                Demande un RP sérieux, constant et structuré.
-              </div>
-            </div>
-
-            <!-- Palier 3 : Cartel -->
-            <div class="vc-card rounded-2xl p-6 flex flex-col justify-between border-vcpink/60 bg-gradient-to-b from-vcbright/90 to-vccard/80 shadow-lg shadow-vcpink/10">
-              <div>
-                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full vc-gradient-bg text-[11px] font-bold text-vcbg mb-3">
-                  <i class="fa-solid fa-crown"></i> Palier 3 — Le plus gros palier
-                </div>
-                <h2 class="font-display font-bold text-2xl text-white mb-2">Cartel</h2>
-                <p class="text-sm text-vcmuted leading-relaxed mb-4">
-                  Le palier le <strong class="text-white">plus gros et le plus prestigieux</strong> des 3 à obtenir. Un véritable empire criminel au sommet du serveur.
-                </p>
-                <ul class="space-y-2 text-sm text-vcmuted list-disc list-inside">
-                  <li>Contrôle de gros réseaux et ressources étendues.</li>
-                  <li>Influence majeure sur l’ensemble de la ville et du Nord.</li>
-                  <li>Conditions d’obtention très strictes et dossiers solides.</li>
-                </ul>
-              </div>
-              <div class="mt-5 pt-4 border-t border-vcpink/30 text-xs font-medium text-vcpink">
-                Réservé aux groupes les plus investis et exemplaires en RP.
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="vc-card rounded-2xl p-5 sm:p-6 border-vclavender/35">
-              <h2 class="font-display font-bold text-lg text-white mb-2"><i class="fa-solid fa-box-open text-vcpink mr-2"></i>Starter Packs disponibles</h2>
-              <p class="text-sm text-vcmuted leading-relaxed">
-                Des <strong class="text-white">Starter Packs</strong> sont disponibles <strong class="text-white">en jeu</strong>, via la <strong class="text-white">boutique F1</strong> ou sur <strong class="text-white">discord.gg/vcity</strong> pour démarrer une activité illégale avec une base de groupe.
-              </p>
-            </div>
-            <div class="vc-card rounded-2xl p-5 sm:p-6">
-              <h2 class="font-display font-bold text-lg text-white mb-2">Règles de base des scènes illégales</h2>
-              <ul class="space-y-1.5 text-sm text-vcmuted list-disc list-inside">
-                <li>Respecter le <strong class="text-white">FearRP</strong> et le <strong class="text-white">PainRP</strong> à chaque scène.</li>
-                <li>Respecter la frontière des <strong class="text-white">douanes</strong> entre le Nord (BCSO) et le Sud (LSPD).</li>
-                <li>Privilégier le <strong class="text-white">fair-play</strong>, le dialogue RP et utiliser la tablette illégale via <strong class="text-white">F7</strong>.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderReglement() {
-      return `
-        <div class="space-y-6 max-w-4xl mx-auto">
-          <div>
-            <h1 class="font-display font-bold text-3xl text-white mb-2">Règlement In-Game &amp; Guide des touches</h1>
-            <p class="text-vcmuted text-sm sm:text-base">Cliquez sur une règle pour afficher son explication.</p>
-          </div>
-
-          <section class="vc-card rounded-2xl p-5 sm:p-6 border-vcpink/30">
-            <div class="flex items-center gap-2 mb-3">
-              <i class="fa-solid fa-keyboard text-vcpink"></i>
-              <h2 class="font-display font-bold text-lg text-white">Touches In-Game</h2>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mb-3">
-              ${[
-                { k: 'F1', desc: 'Téléphone / Boutique' },
-                { k: 'F5', desc: 'Menu personnel' },
-                { k: 'F6', desc: 'Menu entreprise légal' },
-                { k: 'F7', desc: 'Menu / Tablette illégal' },
-                { k: 'F10', desc: 'Menu staff' },
-                { k: 'F11', desc: 'NoClip' }
-              ].map(t => `
-                <div class="flex items-center gap-3 p-3 rounded-xl bg-vcbg/70 border border-vcborder">
-                  <kbd class="px-2.5 py-1 rounded-lg bg-vcbright border border-vcborder text-vcpink font-display font-bold text-xs shrink-0">${t.k}</kbd>
-                  <span class="text-sm text-white font-medium">${t.desc}</span>
-                </div>
-              `).join('')}
-            </div>
-            <p class="text-xs text-vcmuted leading-relaxed">
-              Le reste correspond aux touches de base du jeu. Toutes les touches restent tout de même entièrement ajustables directement dans les <strong class="text-white">Paramètres &gt; Configuration des touches</strong>.
-            </p>
-          </section>
-
-          <div class="space-y-3">
-            ${RULES.map((r, i) => `
-              <div class="vc-card rounded-2xl overflow-hidden">
-                <button onclick="toggleRule(${i})" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-vcbright border border-vcborder text-vcpink shrink-0">${r.badge}</span>
-                    <span class="font-display font-bold text-white text-base truncate">${r.title}</span>
-                  </div>
-                  <i id="chev-${i}" class="fa-solid fa-chevron-down text-xs text-vcmuted shrink-0 transition-transform ${openRules[i] ? 'rotate-180' : ''}"></i>
-                </button>
-                <div id="rule-${i}" class="${openRules[i] ? '' : 'hidden'} px-5 pb-4 pt-2 border-t border-vcborder text-sm text-vcmuted leading-relaxed">
-                  ${r.text}
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function toggleRule(i) {
-      openRules[i] = !openRules[i];
-      document.getElementById(`rule-${i}`).classList.toggle('hidden');
-      document.getElementById(`chev-${i}`).classList.toggle('rotate-180');
-    }
-
+    // Quiz RP
+    const quizContainer = document.getElementById('quizContainer');
+    const answers = {};
     function renderQuiz() {
-      const answered = Object.keys(quizAnswers).length;
-      const score = Object.entries(quizAnswers).reduce((acc, [qi, oi]) => acc + (QUIZ_DATA[qi].options[oi].ok ? 1 : 0), 0);
-
-      return `
-        <div class="space-y-6 max-w-4xl mx-auto">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <h1 class="font-display font-bold text-3xl text-white mb-2">Quiz RP</h1>
-              <p class="text-vcmuted text-sm sm:text-base">6 questions simples pour vérifier vos connaissances du règlement VCity.</p>
-            </div>
-            <button onclick="resetQuiz()" class="self-start sm:self-auto px-4 py-2 rounded-xl vc-glass hover:border-vcpink/60 text-xs font-semibold text-white transition cursor-pointer">
-              <i class="fa-solid fa-rotate-right mr-1.5"></i>Recommencer
-            </button>
-          </div>
-
-          ${answered === QUIZ_DATA.length ? `
-            <div class="vc-card rounded-2xl p-6 border-vcpink/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <div class="text-xs uppercase tracking-wider text-vcpink font-semibold mb-1">Score final</div>
-                <div class="font-display font-bold text-2xl text-white">${score} / ${QUIZ_DATA.length}</div>
-                <p class="text-sm text-vcmuted mt-1">${score === QUIZ_DATA.length ? 'Parfait ! Vous maîtrisez toutes les bases.' : 'Bien joué ! Relisez les explications ci-dessous pour progresser.'}</p>
-              </div>
-              <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl vc-gradient-bg text-vcbg font-bold text-sm cursor-pointer">Recommencer</button>
-            </div>
-          ` : ''}
-
-          <div class="space-y-4">
-            ${QUIZ_DATA.map((item, qi) => {
-              const chosen = quizAnswers[qi];
-              return `
-                <div class="vc-card rounded-2xl p-5 sm:p-6">
-                  <div class="font-display font-bold text-white mb-3">${qi + 1}. ${item.q}</div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    ${item.options.map((opt, oi) => {
-                      let cls = 'bg-vcbg/60 border-vcborder text-vctext hover:border-vclavender/50';
-                      if (chosen === oi) {
-                        cls = opt.ok
-                          ? 'bg-emerald-500/15 border-emerald-400/60 text-emerald-200'
-                          : 'bg-rose-500/15 border-rose-400/60 text-rose-200';
-                      }
-                      return `<button onclick="answerQuiz(${qi}, ${oi})" class="p-3.5 rounded-xl border text-left text-sm transition cursor-pointer ${cls}">${opt.text}</button>`;
-                    }).join('')}
-                  </div>
-                  ${chosen !== undefined ? `
-                    <div class="mt-3 text-xs font-medium ${item.options[chosen].ok ? 'text-emerald-300' : 'text-rose-300'}">${item.options[chosen].exp}</div>
-                  ` : ''}
-                </div>
-              `;
+      quizContainer.innerHTML = QUIZ.map((item, idx) => `
+        <div class="quiz-q">
+          <h3>${idx + 1}. ${item.q}</h3>
+          <div class="quiz-opts">
+            ${item.opts.map((opt, oIdx) => {
+              let cls = 'quiz-opt';
+              if (answers[idx] !== undefined) {
+                if (oIdx === item.ans) cls += ' correct';
+                else if (answers[idx] === oIdx) cls += ' wrong';
+              }
+              return `<button class="${cls}" onclick="pickAnswer(${idx}, ${oIdx})">${opt}</button>`;
             }).join('')}
           </div>
         </div>
-      `;
-    }
-
-    function answerQuiz(qi, oi) {
-      quizAnswers[qi] = oi;
-      renderView();
-    }
-
-    function resetQuiz() {
-      Object.keys(quizAnswers).forEach(k => delete quizAnswers[k]);
-      renderView();
-    }
-
-    function renderView() {
-      const el = document.getElementById('appView');
-      el.classList.remove('view-enter');
-      void el.offsetWidth;
-      el.classList.add('view-enter');
-
-      if (activeTab === 'accueil') el.innerHTML = renderAccueil();
-      else if (activeTab === 'services') el.innerHTML = renderServices();
-      else if (activeTab === 'legal') el.innerHTML = renderLegal();
-      else if (activeTab === 'illegal') el.innerHTML = renderIllegal();
-      else if (activeTab === 'reglement') el.innerHTML = renderReglement();
-      else if (activeTab === 'quiz') el.innerHTML = renderQuiz();
-    }
-
-    // =========================================================
-    // RECHERCHE RAPIDE (Ctrl+K)
-    // =========================================================
-    function openSearch() {
-      document.getElementById('searchModal').classList.remove('hidden');
-      const input = document.getElementById('searchInput');
-      input.value = '';
-      renderSearch('');
-      setTimeout(() => input.focus(), 30);
-    }
-
-    function closeSearch() {
-      document.getElementById('searchModal').classList.add('hidden');
-    }
-
-    function renderSearch(q) {
-      const query = q.trim().toLowerCase();
-      const hits = SEARCH_INDEX.filter(item =>
-        !query || item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query)
-      );
-      const box = document.getElementById('searchResults');
-      if (!hits.length) {
-        box.innerHTML = `<div class="p-6 text-center text-sm text-vcmuted">Aucun résultat pour « ${q} ».</div>`;
-        return;
-      }
-      box.innerHTML = hits.map(item => `
-        <button onclick="navigate('${item.tab}'${item.sub ? `, '${item.sub}'` : ''}); closeSearch();" class="w-full text-left px-4 py-3 rounded-xl hover:bg-vcbright border border-transparent hover:border-vcborder transition cursor-pointer">
-          <div class="text-sm font-semibold text-white">${item.title}</div>
-          <div class="text-xs text-vcmuted">${item.desc}</div>
-        </button>
       `).join('');
-    }
 
-    document.getElementById('searchInput').addEventListener('input', (e) => renderSearch(e.target.value));
-    document.getElementById('searchModal').addEventListener('click', (e) => {
-      if (e.target.id === 'searchModal') closeSearch();
-    });
-    document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        openSearch();
-      } else if (e.key === 'Escape') {
-        closeSearch();
+      const totalAnswered = Object.keys(answers).length;
+      const scoreBox = document.getElementById('quizScore');
+      if (totalAnswered === QUIZ.length) {
+        const good = QUIZ.filter((item, i) => answers[i] === item.ans).length;
+        scoreBox.style.display = 'block';
+        scoreBox.innerHTML = `Score : <strong>${good} / ${QUIZ.length}</strong>`;
       }
-    });
-
-    // Initialisation
-    renderBottomDock();
-    renderView();
+    }
+    window.pickAnswer = (qIdx, oIdx) => { answers[qIdx] = oIdx; renderQuiz(); };
+    renderQuiz();
   </script>
 </body>
 </html>
